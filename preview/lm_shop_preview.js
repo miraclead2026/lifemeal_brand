@@ -54,6 +54,16 @@ html.lmb-on #lm-sv,html.lmb-on ${LIST_SEC}{display:none!important}
 #lmb .news div{padding:64px 56px;display:flex;align-items:center;justify-content:space-between;gap:24px;background:linear-gradient(90deg,rgba(15,35,25,.75),rgba(15,35,25,.25))}
 #lmb .news h3{font-size:30px;font-weight:800;line-height:1.35;margin:0}
 #lmb .news a{flex:0 0 auto;background:#FEE500;color:#191600;font-weight:800;font-size:18px;padding:16px 26px;border-radius:99px;text-decoration:none}
+
+#lmb .hf .bg,#lmb .hf .wash,#lmb .hf .lg,#lmb .hf .sub{transition:opacity .7s ease,filter .7s ease,color .7s ease,text-shadow .7s ease}
+#lmb .hf .lg{cursor:pointer}
+#lmb .hf.rv .bg{opacity:1;filter:none}
+#lmb .hf.rv .wash{opacity:0}
+#lmb .hf.rv .lg{opacity:0}
+#lmb .hf.rv .sub{color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.45)}
+#lmb .hf .hint{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);font-size:13px;color:#7C877F;letter-spacing:.02em;transition:opacity .5s}
+#lmb .hf.rv .hint{opacity:0}
+@media (max-width:767px){#lmb .hf .hint{bottom:10px;font-size:12px}}
 @media (max-width:767px){
 #lmb .hf{min-height:0;padding:44px 0 34px}
 #lmb .hf .lg{width:94vw}
@@ -119,12 +129,15 @@ function start(){
   var b=document.createElement('div');b.id='lmb';
   b.innerHTML='<section class="hf"><video class="bg" muted playsinline autoplay loop preload="auto" src="'+vid+'" aria-hidden="true"></video><div class="wash"></div>'+
    '<div class="lg" role="img" aria-label="lifemeal"><video muted playsinline autoplay loop preload="auto" src="'+vid+'"></video><svg viewBox="0 0 768 164" preserveAspectRatio="none" aria-hidden="true"><path fill="#8DC63F" d="'+LEAF+'"/></svg></div>'+
-   '<p class="sub">자연의 재료를 한 잔에 — 라이프밀 전체 상품</p></section>'+
+   '<p class="sub">자연의 재료를 한 잔에 — 라이프밀 전체 상품</p><p class="hint">'+(mob?'로고를 누르면 영상이 보여요':'로고에 마우스를 올리면 영상이 보여요')+'</p></section>'+
    '<div class="wrap"><aside class="side"></aside><div><div class="head"><h2>전체 상품</h2></div><div class="g"></div></div></div>'+
    '<div class="news"><div><h3>새 상품과 할인 소식을<br>카카오톡으로 먼저 받아 보세요</h3><a href="https://pf.kakao.com/_DLVYn/friend" target="_blank" rel="noopener">카카오톡 채널 추가</a></div></div>';
   anchor.parentNode.insertBefore(b,anchor);
   var off=topH()-(b.getBoundingClientRect().top+scrollY);if(off>0){var hf=b.querySelector('.hf');hf.style.paddingTop=(off+(mob?60:56))+'px'}
   var vs=b.querySelectorAll('.hf video');vs.forEach(function(v){v.play().catch(function(){})});
+  var hfE=b.querySelector('.hf'),lgE=hfE.querySelector('.lg');function sync(){vs[0].currentTime=vs[1].currentTime}
+  if(mob){lgE.addEventListener('click',function(){sync();hfE.classList.toggle('rv')});hfE.querySelector('.bg').addEventListener('click',function(){hfE.classList.remove('rv')})}
+  else{lgE.addEventListener('mouseenter',function(){sync();hfE.classList.add('rv')});lgE.addEventListener('mouseleave',function(){hfE.classList.remove('rv')})}
   setInterval(function(){if(Math.abs(vs[0].currentTime-vs[1].currentTime)>.2)vs[0].currentTime=vs[1].currentTime},1500);
   var side=b.querySelector('.side'),g=b.querySelector('.g'),h2=b.querySelector('.head h2'),cur='all',items=[];
   function render(){
