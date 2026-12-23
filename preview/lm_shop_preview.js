@@ -19,7 +19,9 @@ html.lmb-on #lm-sv,html.lmb-on ${LIST_SEC}{display:none!important}
 #lmb .hf .bg{position:absolute;inset:-4%;width:108%;height:108%;object-fit:cover;opacity:.38;filter:saturate(.8) blur(10px)}
 #lmb .hf .wash{position:absolute;inset:0;background:linear-gradient(180deg,rgba(238,242,234,.25),rgba(238,242,234,.1) 55%,#EEF2EA 100%)}
 #lmb .hf .lg{position:relative;width:min(1760px,96vw);aspect-ratio:768/164}
-#lmb .hf .lg video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;-webkit-mask-image:url("${MASK}");mask-image:url("${MASK}");-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+#lmb .hf .lg{overflow:hidden;-webkit-mask-image:url("${MASK}");mask-image:url("${MASK}");-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+#lmb .hf .lg video{position:absolute;left:0;top:0;width:100%;height:auto;aspect-ratio:16/9;transform-origin:0 0;will-change:transform}
+#lmb .hf .lg video.go{transition:transform 1.1s cubic-bezier(.65,0,.25,1)}
 #lmb .hf .lg svg{position:absolute;inset:0;width:100%;height:100%}
 #lmb .hf .sub{position:relative;margin:clamp(24px,4vh,48px) 0 0;font-size:22px;font-weight:700;letter-spacing:-.01em;text-align:center}
 #lmb .wrap{max-width:1480px;margin:0 auto;padding:24px 40px 90px;display:grid;grid-template-columns:200px 1fr;gap:48px}
@@ -143,6 +145,14 @@ function start(){
   var hfE=b.querySelector('.hf'),lgE=hfE.querySelector('.lg');function sync(){vs[0].currentTime=vs[1].currentTime}
   if(mob){lgE.addEventListener('click',function(){sync();hfE.classList.toggle('rv')});hfE.querySelector('.bg').addEventListener('click',function(){hfE.classList.remove('rv')})}
   else{lgE.addEventListener('mouseenter',function(){sync();hfE.classList.add('rv')});lgE.addEventListener('mouseleave',function(){hfE.classList.remove('rv')})}
+  /* 영상 첫 장면(초록 화면 + 흰 로고)일 때 영상 속 로고를 사이트 로고 크기에 딱 맞춤 → 끝나면 줌아웃 */
+  var LX=710/1920,LY=488/1080,LW=490/1920,INTRO=1.95,inIntro=null;
+  function place(){var W=lgE.clientWidth,H=lgE.clientHeight,vh=W*9/16,fv=vs[1],t=fv.currentTime,on=t<INTRO;
+    if(on!==inIntro){fv.classList.toggle('go',!on);inIntro=on}
+    if(on){var k=1/LW;fv.style.transform='translate('+(-LX*W*k)+'px,'+(-LY*vh*k)+'px) scale('+k+')';vs[0].style.opacity='.12'}
+    else{fv.style.transform='translate(0px,'+((H-vh)/2)+'px) scale(1)';vs[0].style.opacity=''}
+    requestAnimationFrame(place)}
+  requestAnimationFrame(place);
   var pp=hfE.querySelector('.pp'),PAUSE='<svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>',PLAY='<svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg>',paused=false;
   function setPP(){pp.innerHTML=paused?PLAY:PAUSE;pp.setAttribute('aria-label',paused?'영상 재생':'영상 일시정지')}setPP();
   pp.addEventListener('click',function(e){e.stopPropagation();paused=!paused;vs.forEach(function(v){paused?v.pause():v.play().catch(function(){})});if(!paused)sync();setPP()});
