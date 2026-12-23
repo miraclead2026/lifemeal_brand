@@ -19,6 +19,7 @@ html.lmb-on #lm-sv,html.lmb-on ${LIST_SEC}{display:none!important}
 #lmb .hf .vd{position:absolute;left:0;top:0;width:1920px;height:1080px;max-width:none;object-fit:fill;transform-origin:0 0;will-change:transform}
 #lmb .hf .vd.go{transition:transform 1.1s cubic-bezier(.65,0,.25,1)}
 #lmb .hf .veil{position:absolute;inset:-40px;background:linear-gradient(180deg,rgba(238,242,234,.6),rgba(238,242,234,.68) 55%,rgba(238,242,234,.92) 86%,#EEF2EA 96%);-webkit-backdrop-filter:blur(10px) saturate(.8);backdrop-filter:blur(10px) saturate(.8);-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;transition:opacity .7s ease}
+#lmb .hf .btm{position:absolute;left:0;right:0;bottom:0;height:110px;background:linear-gradient(180deg,rgba(238,242,234,0),#EEF2EA 85%);pointer-events:none}
 #lmb .hf .lg{position:relative;width:min(1760px,96vw);aspect-ratio:768/164;cursor:pointer}
 #lmb .hf .lg .ov{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none}
 #lmb .hf .lg .ov.fd{transition:opacity .45s ease}
@@ -131,7 +132,7 @@ function start(){
   document.querySelectorAll(LIST_SEC+' .shop-item').forEach(function(el){var it=parse(el,'');if(!it)return;it.cat=IDXMAP[it.idx]||'';live.push(it);order.push(it.idx);var r=el.querySelector('.lm-crate');if(r){var em=r.querySelector('em'),m=r.textContent.match(/구매평\s*([\d,]+)/);if(em&&m)rate[it.idx]=[em.textContent.trim(),m[1]]}});
   var vid=mob?VID720:VID1080;
   var b=document.createElement('div');b.id='lmb';
-  b.innerHTML='<section class="hf"><video class="vd" muted playsinline autoplay loop preload="auto" src="'+vid+'"></video><div class="veil"></div>'+
+  b.innerHTML='<section class="hf"><video class="vd" muted playsinline autoplay loop preload="auto" src="'+vid+'"></video><div class="veil"></div><div class="btm"></div>'+
    '<div class="lg" role="img" aria-label="lifemeal"><svg class="ov" viewBox="0 0 768 164" preserveAspectRatio="none" aria-hidden="true"><path class="lt" fill-rule="evenodd" fill="#fff" d="'+DARK+'"/><path fill="#8DC63F" d="'+LEAF+'"/></svg></div>'+
    '<p class="sub">자연의 재료를 한 잔에 — 라이프밀 전체 상품</p><p class="hint">'+(mob?'로고를 누르면 영상이 보여요':'로고에 마우스를 올리면 영상이 보여요')+'</p><button type="button" class="pp" aria-label="영상 일시정지"></button></section>'+
    '<div class="wrap"><aside class="side"></aside><div><div class="head"><h2>전체 상품</h2></div><div class="g"></div></div></div>'+
