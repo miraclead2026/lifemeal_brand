@@ -18,7 +18,7 @@ html.lmb-on #lm-sv,html.lmb-on ${LIST_SEC}{display:none!important}
 #lmb .hf{position:relative;width:100%;min-height:calc(100vh - var(--lmb-top,68px));display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;background:#EEF2EA;padding:40px 0}
 #lmb .hf .vd{position:absolute;left:0;top:0;width:1920px;height:1080px;max-width:none;object-fit:fill;transform-origin:0 0;will-change:transform}
 #lmb .hf .vd.go{transition:transform 1.1s cubic-bezier(.65,0,.25,1)}
-#lmb .hf .veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(238,242,234,.6),rgba(238,242,234,.68) 60%,rgba(238,242,234,.97));-webkit-backdrop-filter:blur(10px) saturate(.8);backdrop-filter:blur(10px) saturate(.8);-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;transition:opacity .7s ease}
+#lmb .hf .veil{position:absolute;inset:-40px;background:linear-gradient(180deg,rgba(238,242,234,.6),rgba(238,242,234,.68) 55%,rgba(238,242,234,.92) 86%,#EEF2EA 96%);-webkit-backdrop-filter:blur(10px) saturate(.8);backdrop-filter:blur(10px) saturate(.8);-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;transition:opacity .7s ease}
 #lmb .hf .lg{position:relative;width:min(1760px,96vw);aspect-ratio:768/164;cursor:pointer}
 #lmb .hf .lg .ov{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none}
 #lmb .hf .lg .ov.fd{transition:opacity .45s ease}
@@ -148,7 +148,7 @@ function start(){
   var A1={x:710/1920,y:488/1080,w:490/1920},A2={x:722/1920,y:490/1080,w:446/1920},INTRO=1.95,OUT=39.4,OUTLOGO=40.6,st=null;
   var ov=lgE.querySelector('.ov'),lt=ov.querySelector('.lt');
   function place(){var hr=hfE.getBoundingClientRect(),lr=lgE.getBoundingClientRect(),Wh=hr.width,Hh=hr.height,lx=lr.left-hr.left,ly=lr.top-hr.top,lw=lr.width,lh=lr.height,t=fv.currentTime;
-    veilMask(Wh,Hh,lx,ly,lw,lh);
+    veilMask(Wh+80,Hh+80,lx+40,ly+40,lw,lh);
     var s2=t<INTRO?'in':(t>=OUT?'out':'mid');
     if(s2!==st){fv.classList.toggle('go',s2!=='in');ov.classList.toggle('fd',s2!=='in');lt.setAttribute('fill',s2==='in'?'#fff':'#045541');st=s2}
     var A=s2==='in'?A1:(s2==='out'?A2:null),k,tx,ty;
