@@ -75,8 +75,13 @@ html.lmb-on #lm-sv,html.lmb-on ${LIST_SEC}{display:none!important}
 #lmb .wrap{display:block!important;max-width:1480px;padding:8px 40px 90px}
 #lmb .side,#lmb .head{display:none!important}
 #lmb .bar{display:flex;justify-content:space-between;align-items:center;padding:14px 0 14px;margin:0 0 44px;border-bottom:1px solid #1F2D25;font-size:15px;font-weight:600;color:#1F2D25;letter-spacing:.01em}
-#lmb .bar .bl{font-family:Montserrat,sans-serif;font-weight:600;letter-spacing:.14em;font-size:14px}
-@media (max-width:767px){#lmb .wrap{padding:4px 16px 60px}#lmb .bar{font-size:14px;margin-bottom:24px;padding:12px 0}#lmb .bar .bl{font-size:12px}}
+#lmb .bar .bc{display:flex;gap:28px;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none}
+#lmb .bar .bc::-webkit-scrollbar{display:none}
+#lmb .bar .bc button{flex:0 0 auto;background:none;border:0;padding:0;margin:0;font:inherit;font-size:15px;font-weight:500;color:#9AA39D;cursor:pointer;white-space:nowrap;transition:color .2s}
+#lmb .bar .bc button:hover{color:#1F2D25}
+#lmb .bar .bc button.on{color:#1F2D25;font-weight:700}
+#lmb .bar .bl{flex:0 0 auto;margin-left:24px;font-family:Montserrat,sans-serif;font-weight:600;letter-spacing:.14em;font-size:14px}
+@media (max-width:767px){#lmb .wrap{padding:4px 16px 60px}#lmb .bar{font-size:14px;margin-bottom:24px;padding:12px 0}#lmb .bar .bl{font-size:12px;margin-left:14px}#lmb .bar .bc{gap:18px}#lmb .bar .bc button{font-size:14px}}
 @media (max-width:767px){
 #lmb .hf{min-height:0;padding:44px 0 34px}
 #lmb .hf .lg{width:94vw}
@@ -143,7 +148,7 @@ function start(){
   b.innerHTML='<section class="hf"><div class="stage"><video class="vd" muted playsinline autoplay loop preload="auto" src="'+vid+'"></video><canvas class="veil" aria-hidden="true"></canvas></div><div class="btm"></div>'+
    '<div class="lg" role="img" aria-label="lifemeal"><svg class="ov" viewBox="0 0 768 164" preserveAspectRatio="none" aria-hidden="true"><path class="lt" fill-rule="evenodd" fill="#fff" d="'+DARK+'"/><path fill="#8DC63F" d="'+LEAF+'"/></svg></div>'+
    '<p class="sub">자연의 재료를 한 잔에 — 라이프밀 전체 상품</p><p class="hint">'+(mob?'로고를 누르면 영상이 보여요':'로고에 마우스를 올리면 영상이 보여요')+'</p><button type="button" class="pp" aria-label="영상 일시정지"></button></section>'+
-   '<div class="wrap"><aside class="side"></aside><div><div class="bar"><span>전체 상품</span><span class="bl">LIFEMEAL</span></div><div class="head"><h2>전체 상품</h2></div><div class="g"></div></div></div>'+
+   '<div class="wrap"><aside class="side"></aside><div><div class="bar"><div class="bc"></div><span class="bl">LIFEMEAL</span></div><div class="head"><h2>전체 상품</h2></div><div class="g"></div></div></div>'+
    '<div class="news"><div><h3>새 상품과 할인 소식을<br>카카오톡으로 먼저 받아 보세요</h3><a href="https://pf.kakao.com/_DLVYn/friend" target="_blank" rel="noopener">카카오톡 채널 추가</a></div></div>';
   anchor.parentNode.insertBefore(b,anchor);
   var off=topH()-(b.getBoundingClientRect().top+scrollY);if(off>0){var hf=b.querySelector('.hf');hf.style.paddingTop=(off+(mob?60:56))+'px'}
@@ -182,12 +187,14 @@ function start(){
   function setPP(){pp.innerHTML=fv.paused?PLAY:PAUSE;pp.setAttribute('aria-label',fv.paused?'영상 재생':'영상 일시정지')}setPP();
   pp.addEventListener('click',function(e){e.stopPropagation();fv.paused?fv.play().catch(function(){}):fv.pause();setTimeout(setPP,50)});
   fv.addEventListener('play',setPP);fv.addEventListener('pause',setPP);
-  var side=b.querySelector('.side'),g=b.querySelector('.g'),h2=b.querySelector('.head h2'),cur='all',items=[];
+  var side=b.querySelector('.side'),g=b.querySelector('.g'),h2=b.querySelector('.head h2'),bc=b.querySelector('.bar .bc'),cur=(function(){var q=new URLSearchParams(location.search).get('cat');return CATS.some(function(c){return c[0]==q})?q:'all'})(),items=[];
   function render(){
     side.innerHTML='<h4>카테고리</h4><button data-k="all" class="'+(cur=='all'?'on':'')+'">전체 상품</button>'+CATS.map(function(c){return '<button data-k="'+c[0]+'" class="'+(cur==c[0]?'on':'')+'">'+c[1]+'</button>'}).join('');
     h2.textContent=cur=='all'?'전체 상품':catName(cur);
+    bc.innerHTML='<button type="button" data-k="all" class="'+(cur=='all'?'on':'')+'">전체 상품</button>'+CATS.map(function(c){return '<button type="button" data-k="'+c[0]+'" class="'+(cur==c[0]?'on':'')+'">'+(c[0]=='39'?'GIFT':c[1])+'</button>'}).join('');
     g.innerHTML=(cur=='all'?items:items.filter(function(i){return i.cat==cur})).map(card).join('');
   }
+  bc.addEventListener('click',function(e){var x=e.target.closest('button');if(!x)return;cur=x.dataset.k;render();try{var u=new URL(location.href);if(cur=='all')u.searchParams.delete('cat');else u.searchParams.set('cat',cur);history.replaceState(null,'',u)}catch(er){}var on=bc.querySelector('.on');if(on)on.scrollIntoView({block:'nearest',inline:'center'});var y=b.querySelector('.bar').getBoundingClientRect().top+scrollY-topH()-16;if(scrollY>y)scrollTo({top:y,behavior:'smooth'})});
   side.addEventListener('click',function(e){var x=e.target.closest('button');if(!x)return;cur=x.dataset.k;render();var y=b.querySelector('.wrap').getBoundingClientRect().top+scrollY-topH()-10;if(scrollY>y)scrollTo({top:y,behavior:'smooth'})});
   Promise.all(CATS.map(function(c){return fetch('/'+c[0],{credentials:'same-origin'}).then(function(r){return r.text()}).then(function(h){var d=new DOMParser().parseFromString(h,'text/html');var out=[];d.querySelectorAll('.shop-item').forEach(function(el){var it=parse(el,c[0]);if(it)out.push(it)});return out}).catch(function(){return []})})).then(function(arr){
     var map={};live.forEach(function(it){map[it.idx]=it});arr.forEach(function(l){l.forEach(function(it){if(!map[it.idx])map[it.idx]=it;else if(!map[it.idx].cat)map[it.idx].cat=it.cat})});
