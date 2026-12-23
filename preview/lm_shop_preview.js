@@ -17,8 +17,7 @@ html.lmb-on #lm-sv,html.lmb-on ${LIST_SEC}{display:none!important}
 #lmb *{box-sizing:border-box}
 #lmb .hf{position:relative;width:100%;clip-path:inset(0);isolation:isolate;min-height:calc(100vh - var(--lmb-top,68px));display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;background:#EEF2EA;padding:40px 0}
 #lmb .hf .vd{position:absolute;left:0;top:0;width:1920px;height:1080px;max-width:none;object-fit:fill;transform-origin:0 0;will-change:transform}
-#lmb .hf .vd.go{transition:transform 1.1s cubic-bezier(.65,0,.25,1)}
-#lmb .hf .veil{position:absolute;inset:-40px;background:linear-gradient(180deg,rgba(238,242,234,.6),rgba(238,242,234,.68) 55%,rgba(238,242,234,.92) 86%,#EEF2EA 96%);-webkit-backdrop-filter:blur(10px) saturate(.8);backdrop-filter:blur(10px) saturate(.8);-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;transition:opacity .7s ease}
+#lmb .hf .veil{position:absolute;left:0;top:0;width:100%;height:100%;display:block;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;transition:opacity .7s ease}
 #lmb .hf::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:#EEF2EA;z-index:5}
 #lmb .hf .btm{position:absolute;left:0;right:0;bottom:0;height:110px;background:linear-gradient(180deg,rgba(238,242,234,0),#EEF2EA 85%);pointer-events:none}
 #lmb .hf .lg{position:relative;width:min(1760px,96vw);aspect-ratio:768/164;cursor:pointer}
@@ -133,7 +132,7 @@ function start(){
   document.querySelectorAll(LIST_SEC+' .shop-item').forEach(function(el){var it=parse(el,'');if(!it)return;it.cat=IDXMAP[it.idx]||'';live.push(it);order.push(it.idx);var r=el.querySelector('.lm-crate');if(r){var em=r.querySelector('em'),m=r.textContent.match(/구매평\s*([\d,]+)/);if(em&&m)rate[it.idx]=[em.textContent.trim(),m[1]]}});
   var vid=mob?VID720:VID1080;
   var b=document.createElement('div');b.id='lmb';
-  b.innerHTML='<section class="hf"><video class="vd" muted playsinline autoplay loop preload="auto" src="'+vid+'"></video><div class="veil"></div><div class="btm"></div>'+
+  b.innerHTML='<section class="hf"><video class="vd" muted playsinline autoplay loop preload="auto" src="'+vid+'"></video><canvas class="veil" aria-hidden="true"></canvas><div class="btm"></div>'+
    '<div class="lg" role="img" aria-label="lifemeal"><svg class="ov" viewBox="0 0 768 164" preserveAspectRatio="none" aria-hidden="true"><path class="lt" fill-rule="evenodd" fill="#fff" d="'+DARK+'"/><path fill="#8DC63F" d="'+LEAF+'"/></svg></div>'+
    '<p class="sub">자연의 재료를 한 잔에 — 라이프밀 전체 상품</p><p class="hint">'+(mob?'로고를 누르면 영상이 보여요':'로고에 마우스를 올리면 영상이 보여요')+'</p><button type="button" class="pp" aria-label="영상 일시정지"></button></section>'+
    '<div class="wrap"><aside class="side"></aside><div><div class="head"><h2>전체 상품</h2></div><div class="g"></div></div></div>'+
@@ -148,15 +147,20 @@ function start(){
     var svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+Wh+'" height="'+Hh+'" viewBox="0 0 '+Wh+' '+Hh+'"><defs><mask id="m" maskUnits="userSpaceOnUse" x="0" y="0" width="'+Wh+'" height="'+Hh+'"><rect width="'+Wh+'" height="'+Hh+'" fill="#fff"/><g transform="translate('+lx+' '+ly+') scale('+(lw/768)+' '+(lh/164)+')" fill="#000"><path fill-rule="evenodd" d="'+DARK+'"/><path d="'+LEAF+'"/></g></mask></defs><rect width="'+Wh+'" height="'+Hh+'" fill="#000" mask="url(#m)"/></svg>';
     var u='url("data:image/svg+xml,'+encodeURIComponent(svg)+'")';veil.style.webkitMaskImage=u;veil.style.maskImage=u;veil.style.webkitMaskSize=Wh+'px '+Hh+'px';veil.style.maskSize=Wh+'px '+Hh+'px'}
   var A1={x:710/1920,y:488/1080,w:490/1920},A2={x:722/1920,y:490/1080,w:446/1920},INTRO=1.95,OUT=39.4,OUTLOGO=40.6,st=null;
-  var ov=lgE.querySelector('.ov'),lt=ov.querySelector('.lt');
+  var ov=lgE.querySelector('.ov'),lt=ov.querySelector('.lt'),vx=veil.getContext('2d'),cur=null,snap=false;addEventListener('resize',function(){snap=true});
   function place(){var hr=hfE.getBoundingClientRect(),lr=lgE.getBoundingClientRect(),Wh=hr.width,Hh=hr.height,lx=lr.left-hr.left,ly=lr.top-hr.top,lw=lr.width,lh=lr.height,t=fv.currentTime;
-    veilMask(Wh+80,Hh+80,lx+40,ly+40,lw,lh);
+    veilMask(Wh,Hh,lx,ly,lw,lh);
     var s2=t<INTRO?'in':(t>=OUT?'out':'mid');
-    if(s2!==st){fv.classList.toggle('go',s2!=='in');ov.classList.toggle('fd',s2!=='in');lt.setAttribute('fill',s2==='in'?'#fff':'#045541');st=s2}
+    if(s2!==st){ov.classList.toggle('fd',s2!=='in');lt.setAttribute('fill',s2==='in'?'#fff':'#045541');st=s2}
     var A=s2==='in'?A1:(s2==='out'?A2:null),k,tx,ty;
     if(A){k=lw/(A.w*1920);tx=lx-A.x*1920*k;ty=ly-A.y*1080*k}
     else{k=Math.max(Wh/1920,Hh/1080);tx=(Wh-1920*k)/2;ty=(Hh-1080*k)/2}
-    fv.style.transform='translate('+tx+'px,'+ty+'px) scale('+k+')';
+    if(!cur||s2==='in'||snap){cur={k:k,tx:tx,ty:ty};snap=false}else{var e=.075;cur.k+=(k-cur.k)*e;cur.tx+=(tx-cur.tx)*e;cur.ty+=(ty-cur.ty)*e}
+    fv.style.transform='translate('+cur.tx+'px,'+cur.ty+'px) scale('+cur.k+')';
+    /* 흐린 막: 같은 영상 프레임을 캔버스에 흐리게 그림 (영상 1개, 가장자리 줄 없음) */
+    var R=3,cw=Math.ceil(Wh/R),ch=Math.ceil(Hh/R);if(veil.width!==cw||veil.height!==ch){veil.width=cw;veil.height=ch}
+    if(fv.readyState>=2){vx.setTransform(1/R,0,0,1/R,0,0);vx.filter='blur(4px) saturate(.8)';vx.drawImage(fv,cur.tx-30,cur.ty-30,1920*cur.k+60,1080*cur.k+60);vx.filter='none';
+      var gr=vx.createLinearGradient(0,0,0,Hh);gr.addColorStop(0,'rgba(238,242,234,.6)');gr.addColorStop(.55,'rgba(238,242,234,.68)');gr.addColorStop(.86,'rgba(238,242,234,.92)');gr.addColorStop(.96,'#EEF2EA');gr.addColorStop(1,'#EEF2EA');vx.fillStyle=gr;vx.fillRect(0,0,Wh,Hh)}
     ov.style.opacity=(s2==='in'||(s2==='out'&&t>=OUTLOGO))?'1':'0';
     requestAnimationFrame(place)}
   requestAnimationFrame(place);
