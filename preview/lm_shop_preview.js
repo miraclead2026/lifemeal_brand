@@ -19,7 +19,8 @@ html.lmb-on #lm-sv,html.lmb-on ${LIST_SEC}{display:none!important}
 #lmb .hf .vd{position:absolute;left:0;top:0;width:1920px;height:1080px;max-width:none;object-fit:fill;transform-origin:0 0;will-change:transform}
 #lmb .hf .veil{position:absolute;left:0;top:0;width:100%;height:100%;display:block;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;transition:opacity .7s ease}
 #lmb .hf::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:#EEF2EA;z-index:5}
-#lmb .hf .btm{position:absolute;left:0;right:0;bottom:0;height:110px;background:linear-gradient(180deg,rgba(238,242,234,0),#EEF2EA 85%);pointer-events:none}
+#lmb .hf .stage{position:absolute;left:0;right:0;top:0;bottom:8px;overflow:hidden;clip-path:inset(0)}
+#lmb .hf .btm{position:absolute;left:0;right:0;bottom:0;height:120px;z-index:2;background:linear-gradient(180deg,rgba(238,242,234,0),#EEF2EA 85%);pointer-events:none}
 #lmb .hf .lg{position:relative;width:min(1760px,96vw);aspect-ratio:768/164;cursor:pointer}
 #lmb .hf .lg .ov{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none}
 #lmb .hf .lg .ov.fd{transition:opacity .45s ease}
@@ -132,7 +133,7 @@ function start(){
   document.querySelectorAll(LIST_SEC+' .shop-item').forEach(function(el){var it=parse(el,'');if(!it)return;it.cat=IDXMAP[it.idx]||'';live.push(it);order.push(it.idx);var r=el.querySelector('.lm-crate');if(r){var em=r.querySelector('em'),m=r.textContent.match(/구매평\s*([\d,]+)/);if(em&&m)rate[it.idx]=[em.textContent.trim(),m[1]]}});
   var vid=mob?VID720:VID1080;
   var b=document.createElement('div');b.id='lmb';
-  b.innerHTML='<section class="hf"><video class="vd" muted playsinline autoplay loop preload="auto" src="'+vid+'"></video><canvas class="veil" aria-hidden="true"></canvas><div class="btm"></div>'+
+  b.innerHTML='<section class="hf"><div class="stage"><video class="vd" muted playsinline autoplay loop preload="auto" src="'+vid+'"></video><canvas class="veil" aria-hidden="true"></canvas></div><div class="btm"></div>'+
    '<div class="lg" role="img" aria-label="lifemeal"><svg class="ov" viewBox="0 0 768 164" preserveAspectRatio="none" aria-hidden="true"><path class="lt" fill-rule="evenodd" fill="#fff" d="'+DARK+'"/><path fill="#8DC63F" d="'+LEAF+'"/></svg></div>'+
    '<p class="sub">자연의 재료를 한 잔에 — 라이프밀 전체 상품</p><p class="hint">'+(mob?'로고를 누르면 영상이 보여요':'로고에 마우스를 올리면 영상이 보여요')+'</p><button type="button" class="pp" aria-label="영상 일시정지"></button></section>'+
    '<div class="wrap"><aside class="side"></aside><div><div class="head"><h2>전체 상품</h2></div><div class="g"></div></div></div>'+
@@ -147,8 +148,8 @@ function start(){
     var svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+Wh+'" height="'+Hh+'" viewBox="0 0 '+Wh+' '+Hh+'"><defs><mask id="m" maskUnits="userSpaceOnUse" x="0" y="0" width="'+Wh+'" height="'+Hh+'"><rect width="'+Wh+'" height="'+Hh+'" fill="#fff"/><g transform="translate('+lx+' '+ly+') scale('+(lw/768)+' '+(lh/164)+')" fill="#000"><path fill-rule="evenodd" d="'+DARK+'"/><path d="'+LEAF+'"/></g></mask></defs><rect width="'+Wh+'" height="'+Hh+'" fill="#000" mask="url(#m)"/></svg>';
     var u='url("data:image/svg+xml,'+encodeURIComponent(svg)+'")';veil.style.webkitMaskImage=u;veil.style.maskImage=u;veil.style.webkitMaskSize=Wh+'px '+Hh+'px';veil.style.maskSize=Wh+'px '+Hh+'px'}
   var A1={x:710/1920,y:488/1080,w:490/1920},A2={x:722/1920,y:490/1080,w:446/1920},INTRO=1.95,OUT=39.4,OUTLOGO=40.6,st=null;
-  var ov=lgE.querySelector('.ov'),lt=ov.querySelector('.lt'),vx=veil.getContext('2d'),cur=null,snap=false;addEventListener('resize',function(){snap=true});
-  function place(){var hr=hfE.getBoundingClientRect(),lr=lgE.getBoundingClientRect(),Wh=hr.width,Hh=hr.height,lx=lr.left-hr.left,ly=lr.top-hr.top,lw=lr.width,lh=lr.height,t=fv.currentTime;
+  var stE=hfE.querySelector('.stage'),ov=lgE.querySelector('.ov'),lt=ov.querySelector('.lt'),vx=veil.getContext('2d'),cur=null,snap=false;addEventListener('resize',function(){snap=true});
+  function place(){var hr=stE.getBoundingClientRect(),lr=lgE.getBoundingClientRect(),Wh=hr.width,Hh=hr.height,lx=lr.left-hr.left,ly=lr.top-hr.top,lw=lr.width,lh=lr.height,t=fv.currentTime;
     veilMask(Wh,Hh,lx,ly,lw,lh);
     var s2=t<INTRO?'in':(t>=OUT?'out':'mid');
     if(s2!==st){ov.classList.toggle('fd',s2!=='in');lt.setAttribute('fill',s2==='in'?'#fff':'#045541');st=s2}
