@@ -120,9 +120,9 @@ function parse(el,cat){
 }
 function card(it){
   var s=split(it.name),pc=it.pct||(it.org>it.price?Math.floor((it.org-it.price)/it.org*100):0);
-  var main=it.hov||it.img,alt=it.hov&&it.img&&it.hov!=it.img?it.img:'';
+  var main=it.img||it.hov,alt=it.hov&&it.img&&it.hov!=it.img?it.hov:'';
   return '<a class="c" href="'+it.href+'"><div class="im">'+(it.badge?'<span class="pill'+(it.badge=='MD PICK'?' md':'')+'">'+it.badge+'</span>':'')+
-  '<img src="'+main+'" alt="" loading="lazy">'+(alt?'<img class="h2" src="'+alt+'" alt="" loading="lazy">':'')+'</div><div class="tx">'+
+  '<img src="'+main+'" alt="" loading="lazy"'+(alt?' onerror="this.onerror=null;this.src=\''+alt+'\';var n=this.nextElementSibling;if(n)n.remove()"':'')+'>'+(alt?'<img class="h2" src="'+alt+'" alt="" loading="lazy" onerror="this.remove()">':'')+'</div><div class="tx">'+
   (it.cat?'<p class="cat">'+catName(it.cat)+'</p>':'')+'<p class="nm">'+s[0]+'</p>'+(s[1]?'<p class="sp">'+s[1]+'</p>':'<p class="sp"></p>')+
   '<p class="pr">'+(pc?'<span class="pc">'+pc+'%</span>':'')+'<span class="now">'+won(it.price)+'</span>'+(it.org>it.price?'<del>'+won(it.org)+'</del>':'')+'</p>'+
   (it.rt?'<p class="rt"><b>★</b> '+it.rt[0]+' · 구매평 '+it.rt[1]+'</p>':'')+
