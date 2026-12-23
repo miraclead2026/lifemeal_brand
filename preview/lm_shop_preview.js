@@ -91,10 +91,11 @@ function parse(el,cat){
   var d;try{d=JSON.parse(pe.getAttribute('data-product-properties'))}catch(e){return null}
   var a=el.querySelector('a[href*="idx="]');
   var b=el.querySelector('img.best')?'BEST':(el.querySelector('img.md')?'MD PICK':'');
-  return {idx:String(d.idx),name:d.name||'',price:+d.price||0,org:+d.original_price||0,img:d.image_url||'',hov:srcOf(el.querySelector('._hover_img')),href:a?a.getAttribute('href'):'/shop/?idx='+d.idx,badge:b,free:!/2개부터/.test(el.textContent),cat:cat||''};
+  var pp=el.querySelector('.lm-pct[data-p]');var nm=(el.querySelector('h2')||{}).textContent||d.name||'';nm=nm.replace(/^\s*\[[^\]]*\]\s*/,'').trim();
+  return {pct:pp?+pp.getAttribute('data-p'):0,idx:String(d.idx),name:nm,price:+d.price||0,org:+d.original_price||0,img:d.image_url||'',hov:srcOf(el.querySelector('._hover_img')),href:a?a.getAttribute('href'):'/shop/?idx='+d.idx,badge:b,free:!/2개부터/.test(el.textContent),cat:cat||''};
 }
 function card(it){
-  var s=split(it.name),pc=it.org>it.price?Math.round((it.org-it.price)/it.org*100):0;
+  var s=split(it.name),pc=it.pct||(it.org>it.price?Math.floor((it.org-it.price)/it.org*100):0);
   var main=it.hov||it.img,alt=it.hov&&it.img&&it.hov!=it.img?it.img:'';
   return '<a class="c" href="'+it.href+'"><div class="im">'+(it.badge?'<span class="pill'+(it.badge=='MD PICK'?' md':'')+'">'+it.badge+'</span>':'')+
   '<img src="'+main+'" alt="" loading="lazy">'+(alt?'<img class="h2" src="'+alt+'" alt="" loading="lazy">':'')+'</div><div class="tx">'+
