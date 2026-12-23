@@ -23,7 +23,7 @@ html.lmb-on #lm-sv,html.lmb-on ${LIST_SEC}{display:none!important}
 #lmb .hf .btm{position:absolute;left:0;right:0;bottom:0;height:120px;z-index:2;background:linear-gradient(180deg,rgba(238,242,234,0),#EEF2EA 85%);pointer-events:none}
 #lmb .hf .lg{position:relative;width:min(1760px,96vw);aspect-ratio:768/164;cursor:pointer}
 #lmb .hf .lg .ov{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none}
-#lmb .hf .lg .ov.fd{transition:opacity .45s ease}
+
 #lmb .hf .sub{position:relative;margin:clamp(24px,4vh,48px) 0 0;font-size:22px;font-weight:700;letter-spacing:-.01em;text-align:center}
 #lmb .wrap{position:relative;z-index:1;background:#EEF2EA;max-width:1480px;margin:0 auto;padding:24px 40px 90px;display:grid;grid-template-columns:200px 1fr;gap:48px}
 #lmb .side{position:sticky;top:calc(var(--lmb-top,68px) + 24px);align-self:start}
@@ -158,18 +158,24 @@ function start(){
   var stE=hfE.querySelector('.stage'),ov=lgE.querySelector('.ov'),lt=ov.querySelector('.lt'),vx=veil.getContext('2d'),tf=null,snap=false;addEventListener('resize',function(){snap=true});
   function place(){var hr=stE.getBoundingClientRect(),lr=lgE.getBoundingClientRect(),Wh=hr.width,Hh=hr.height,lx=lr.left-hr.left,ly=lr.top-hr.top,lw=lr.width,lh=lr.height,t=fv.currentTime;
     veilMask(Wh,Hh,lx,ly,lw,lh);
-    var s2=t<INTRO?'in':(t>=OUT?'out':'mid');
-    if(s2!==st){ov.classList.toggle('fd',s2!=='in');lt.setAttribute('fill',s2==='in'?'#fff':'#045541');st=s2}
-    var A=s2==='in'?A1:(s2==='out'?A2:null),k,tx,ty;
-    if(A){k=lw/(A.w*1920);tx=lx-A.x*1920*k;ty=ly-A.y*1080*k}
-    else{k=Math.max(Wh/1920,Hh/1080);tx=(Wh-1920*k)/2;ty=(Hh-1080*k)/2}
-    if(!tf||s2==='in'||snap){tf={k:k,tx:tx,ty:ty};snap=false}else{var e=.075;tf.k+=(k-tf.k)*e;tf.tx+=(tx-tf.tx)*e;tf.ty+=(ty-tf.ty)*e}
-    fv.style.transform='translate('+tf.tx+'px,'+tf.ty+'px) scale('+tf.k+')';
+    /* 영상 시간에 딱 맞춰 계산(지연 없음): 처음 로고 → 줌아웃, 끝 → 줌인 후 로고 */
+    function T(A){var k=lw/(A.w*1920);return {k:k,tx:lx-A.x*1920*k,ty:ly-A.y*1080*k}}
+    var kn=Math.max(Wh/1920,Hh/1080),N={k:kn,tx:(Wh-1920*kn)/2,ty:(Hh-1080*kn)/2},I=T(A1),O=T(A2);
+    function ez(x){x=Math.max(0,Math.min(1,x));return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2}
+    function mix(a,b,p){return {k:a.k+(b.k-a.k)*p,tx:a.tx+(b.tx-a.tx)*p,ty:a.ty+(b.ty-a.ty)*p}}
+    var OUTEND=40.4,ZO=1.2,tf2,op,s2;
+    if(t<INTRO){tf2=I;op=1;s2='in'}
+    else if(t<INTRO+ZO){tf2=mix(I,N,ez((t-INTRO)/ZO));op=Math.max(0,1-(t-INTRO)/.3);s2='in'}
+    else if(t<OUT){tf2=N;op=0;s2='mid'}
+    else if(t<OUTEND){tf2=mix(N,O,ez((t-OUT)/(OUTEND-OUT)));op=0;s2='out'}
+    else{tf2=O;op=Math.min(1,Math.max(0,(t-OUTLOGO+.15)/.3));s2='out'}
+    if(s2!==st){lt.setAttribute('fill',s2==='in'?'#fff':'#045541');st=s2}
+    tf=tf2;fv.style.transform='translate('+tf.tx+'px,'+tf.ty+'px) scale('+tf.k+')';
+    ov.style.opacity=op;
     /* 흐린 막: 같은 영상 프레임을 캔버스에 흐리게 그림 (영상 1개, 가장자리 줄 없음) */
     var R=3,cw=Math.ceil(Wh/R),ch=Math.ceil(Hh/R);if(veil.width!==cw||veil.height!==ch){veil.width=cw;veil.height=ch}
     if(fv.readyState>=2){vx.setTransform(1/R,0,0,1/R,0,0);vx.filter='blur(4px) saturate(.8)';vx.drawImage(fv,tf.tx-30,tf.ty-30,1920*tf.k+60,1080*tf.k+60);vx.filter='none';
       var gr=vx.createLinearGradient(0,0,0,Hh);gr.addColorStop(0,'rgba(238,242,234,.6)');gr.addColorStop(.55,'rgba(238,242,234,.68)');gr.addColorStop(.86,'rgba(238,242,234,.92)');gr.addColorStop(.96,'#EEF2EA');gr.addColorStop(1,'#EEF2EA');vx.fillStyle=gr;vx.fillRect(0,0,Wh,Hh)}
-    ov.style.opacity=(s2==='in'||(s2==='out'&&t>=OUTLOGO))?'1':'0';
     requestAnimationFrame(place)}
   requestAnimationFrame(place);
   var pp=hfE.querySelector('.pp'),PAUSE='<svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>',PLAY='<svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg>';
