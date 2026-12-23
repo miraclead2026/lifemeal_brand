@@ -16,15 +16,12 @@ html.lmb-on #lm-sv,html.lmb-on ${LIST_SEC}{display:none!important}
 #lmb{background:#EEF2EA;font-family:Pretendard,'Pretendard Variable',sans-serif;color:#1F2D25;overflow:hidden}
 #lmb *{box-sizing:border-box}
 #lmb .hf{position:relative;width:100%;min-height:calc(100vh - var(--lmb-top,68px));display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;background:#EEF2EA;padding:40px 0}
-#lmb .hf .bg{position:absolute;inset:-4%;width:108%;height:108%;object-fit:cover;opacity:.38;filter:saturate(.8) blur(10px)}
-#lmb .hf .wash{position:absolute;inset:0;background:linear-gradient(180deg,rgba(238,242,234,.25),rgba(238,242,234,.1) 55%,#EEF2EA 100%)}
-#lmb .hf .lg{position:relative;width:min(1760px,96vw);aspect-ratio:768/164}
-#lmb .hf .lg{overflow:hidden;-webkit-mask-image:url("${MASK}");mask-image:url("${MASK}");-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
-#lmb .hf .lg video{position:absolute;left:0;top:0;width:100%;height:auto;aspect-ratio:16/9;transform-origin:0 0;will-change:transform}
-#lmb .hf .lg video.go{transition:transform 1.1s cubic-bezier(.65,0,.25,1)}
+#lmb .hf .vd{position:absolute;left:0;top:0;width:1920px;height:1080px;max-width:none;object-fit:fill;transform-origin:0 0;will-change:transform}
+#lmb .hf .vd.go{transition:transform 1.1s cubic-bezier(.65,0,.25,1)}
+#lmb .hf .veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(238,242,234,.6),rgba(238,242,234,.68) 60%,rgba(238,242,234,.97));-webkit-backdrop-filter:blur(10px) saturate(.8);backdrop-filter:blur(10px) saturate(.8);-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;transition:opacity .7s ease}
+#lmb .hf .lg{position:relative;width:min(1760px,96vw);aspect-ratio:768/164;cursor:pointer}
 #lmb .hf .lg .ov{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none}
 #lmb .hf .lg .ov.fd{transition:opacity .45s ease}
-#lmb .hf .lg svg{position:absolute;inset:0;width:100%;height:100%}
 #lmb .hf .sub{position:relative;margin:clamp(24px,4vh,48px) 0 0;font-size:22px;font-weight:700;letter-spacing:-.01em;text-align:center}
 #lmb .wrap{max-width:1480px;margin:0 auto;padding:24px 40px 90px;display:grid;grid-template-columns:200px 1fr;gap:48px}
 #lmb .side{position:sticky;top:calc(var(--lmb-top,68px) + 24px);align-self:start}
@@ -59,11 +56,9 @@ html.lmb-on #lm-sv,html.lmb-on ${LIST_SEC}{display:none!important}
 #lmb .news h3{font-size:30px;font-weight:800;line-height:1.35;margin:0}
 #lmb .news a{flex:0 0 auto;background:#FEE500;color:#191600;font-weight:800;font-size:18px;padding:16px 26px;border-radius:99px;text-decoration:none}
 
-#lmb .hf .bg,#lmb .hf .wash,#lmb .hf .lg,#lmb .hf .sub{transition:opacity .7s ease,filter .7s ease,color .7s ease,text-shadow .7s ease}
-#lmb .hf .lg{cursor:pointer}
-#lmb .hf.rv .bg{opacity:1;filter:none}
-#lmb .hf.rv .wash{opacity:0}
-#lmb .hf.rv .lg{opacity:0}
+#lmb .hf .sub{transition:color .7s ease,text-shadow .7s ease}
+#lmb .hf.rv .veil{opacity:0}
+#lmb .hf.rv .lg .ov{opacity:0!important}
 #lmb .hf.rv .sub{color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.45)}
 #lmb .hf .hint{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);font-size:13px;color:#7C877F;letter-spacing:.02em;transition:opacity .5s}
 #lmb .hf.rv .hint{opacity:0}
@@ -136,34 +131,37 @@ function start(){
   document.querySelectorAll(LIST_SEC+' .shop-item').forEach(function(el){var it=parse(el,'');if(!it)return;it.cat=IDXMAP[it.idx]||'';live.push(it);order.push(it.idx);var r=el.querySelector('.lm-crate');if(r){var em=r.querySelector('em'),m=r.textContent.match(/구매평\s*([\d,]+)/);if(em&&m)rate[it.idx]=[em.textContent.trim(),m[1]]}});
   var vid=mob?VID720:VID1080;
   var b=document.createElement('div');b.id='lmb';
-  b.innerHTML='<section class="hf"><video class="bg" muted playsinline autoplay loop preload="auto" src="'+vid+'" aria-hidden="true"></video><div class="wash"></div>'+
-   '<div class="lg" role="img" aria-label="lifemeal"><video muted playsinline autoplay loop preload="auto" src="'+vid+'"></video><svg class="ov" viewBox="0 0 768 164" preserveAspectRatio="none" aria-hidden="true"><path class="lt" fill-rule="evenodd" fill="#fff" d="'+DARK+'"/><path fill="#8DC63F" d="'+LEAF+'"/></svg></div>'+
+  b.innerHTML='<section class="hf"><video class="vd" muted playsinline autoplay loop preload="auto" src="'+vid+'"></video><div class="veil"></div>'+
+   '<div class="lg" role="img" aria-label="lifemeal"><svg class="ov" viewBox="0 0 768 164" preserveAspectRatio="none" aria-hidden="true"><path class="lt" fill-rule="evenodd" fill="#fff" d="'+DARK+'"/><path fill="#8DC63F" d="'+LEAF+'"/></svg></div>'+
    '<p class="sub">자연의 재료를 한 잔에 — 라이프밀 전체 상품</p><p class="hint">'+(mob?'로고를 누르면 영상이 보여요':'로고에 마우스를 올리면 영상이 보여요')+'</p><button type="button" class="pp" aria-label="영상 일시정지"></button></section>'+
    '<div class="wrap"><aside class="side"></aside><div><div class="head"><h2>전체 상품</h2></div><div class="g"></div></div></div>'+
    '<div class="news"><div><h3>새 상품과 할인 소식을<br>카카오톡으로 먼저 받아 보세요</h3><a href="https://pf.kakao.com/_DLVYn/friend" target="_blank" rel="noopener">카카오톡 채널 추가</a></div></div>';
   anchor.parentNode.insertBefore(b,anchor);
   var off=topH()-(b.getBoundingClientRect().top+scrollY);if(off>0){var hf=b.querySelector('.hf');hf.style.paddingTop=(off+(mob?60:56))+'px'}
-  var vs=b.querySelectorAll('.hf video');vs.forEach(function(v){v.play().catch(function(){})});
-  var hfE=b.querySelector('.hf'),lgE=hfE.querySelector('.lg');function sync(){vs[0].currentTime=vs[1].currentTime}
-  if(mob){lgE.addEventListener('click',function(){sync();hfE.classList.toggle('rv')});hfE.querySelector('.bg').addEventListener('click',function(){hfE.classList.remove('rv')})}
-  else{lgE.addEventListener('mouseenter',function(){sync();hfE.classList.add('rv')});lgE.addEventListener('mouseleave',function(){hfE.classList.remove('rv')})}
-  /* 영상 첫 장면(초록 화면 + 흰 로고)일 때 영상 속 로고를 사이트 로고 크기에 딱 맞춤 → 끝나면 줌아웃 */
+  var hfE=b.querySelector('.hf'),lgE=hfE.querySelector('.lg'),fv=hfE.querySelector('.vd'),veil=hfE.querySelector('.veil');fv.play().catch(function(){});
+  if(mob){lgE.addEventListener('click',function(){hfE.classList.toggle('rv')});veil.addEventListener('click',function(){hfE.classList.remove('rv')})}
+  else{lgE.addEventListener('mouseenter',function(){hfE.classList.add('rv')});lgE.addEventListener('mouseleave',function(){hfE.classList.remove('rv')})}
+  /* 영상 1개 + 로고 모양으로 뚫린 흐린 막(veil) → 글자 안과 밖이 항상 같은 장면 */
+  var mk='';function veilMask(Wh,Hh,lx,ly,lw,lh){var key=[Wh,Hh,lx,ly,lw].map(Math.round).join(',');if(key===mk)return;mk=key;
+    var svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+Wh+'" height="'+Hh+'" viewBox="0 0 '+Wh+' '+Hh+'"><defs><mask id="m" maskUnits="userSpaceOnUse" x="0" y="0" width="'+Wh+'" height="'+Hh+'"><rect width="'+Wh+'" height="'+Hh+'" fill="#fff"/><g transform="translate('+lx+' '+ly+') scale('+(lw/768)+' '+(lh/164)+')" fill="#000"><path fill-rule="evenodd" d="'+DARK+'"/><path d="'+LEAF+'"/></g></mask></defs><rect width="'+Wh+'" height="'+Hh+'" fill="#000" mask="url(#m)"/></svg>';
+    var u='url("data:image/svg+xml,'+encodeURIComponent(svg)+'")';veil.style.webkitMaskImage=u;veil.style.maskImage=u;veil.style.webkitMaskSize=Wh+'px '+Hh+'px';veil.style.maskSize=Wh+'px '+Hh+'px'}
   var A1={x:710/1920,y:488/1080,w:490/1920},A2={x:722/1920,y:490/1080,w:446/1920},INTRO=1.95,OUT=39.4,OUTLOGO=40.6,st=null;
   var ov=lgE.querySelector('.ov'),lt=ov.querySelector('.lt');
-  function place(){var W=lgE.clientWidth,H=lgE.clientHeight,vh=W*9/16,fv=vs[1],t=fv.currentTime;
+  function place(){var hr=hfE.getBoundingClientRect(),lr=lgE.getBoundingClientRect(),Wh=hr.width,Hh=hr.height,lx=lr.left-hr.left,ly=lr.top-hr.top,lw=lr.width,lh=lr.height,t=fv.currentTime;
+    veilMask(Wh,Hh,lx,ly,lw,lh);
     var s2=t<INTRO?'in':(t>=OUT?'out':'mid');
     if(s2!==st){fv.classList.toggle('go',s2!=='in');ov.classList.toggle('fd',s2!=='in');lt.setAttribute('fill',s2==='in'?'#fff':'#045541');st=s2}
-    var A=s2==='in'?A1:(s2==='out'?A2:null);
-    if(A){var k=1/A.w;fv.style.transform='translate('+(-A.x*W*k)+'px,'+(-A.y*vh*k)+'px) scale('+k+')'}
-    else fv.style.transform='translate(0px,'+((H-vh)/2)+'px) scale(1)';
+    var A=s2==='in'?A1:(s2==='out'?A2:null),k,tx,ty;
+    if(A){k=lw/(A.w*1920);tx=lx-A.x*1920*k;ty=ly-A.y*1080*k}
+    else{k=Math.max(Wh/1920,Hh/1080);tx=(Wh-1920*k)/2;ty=(Hh-1080*k)/2}
+    fv.style.transform='translate('+tx+'px,'+ty+'px) scale('+k+')';
     ov.style.opacity=(s2==='in'||(s2==='out'&&t>=OUTLOGO))?'1':'0';
-    vs[0].style.opacity=s2==='in'?'.12':'';
     requestAnimationFrame(place)}
   requestAnimationFrame(place);
-  var pp=hfE.querySelector('.pp'),PAUSE='<svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>',PLAY='<svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg>',paused=false;
-  function setPP(){pp.innerHTML=paused?PLAY:PAUSE;pp.setAttribute('aria-label',paused?'영상 재생':'영상 일시정지')}setPP();
-  pp.addEventListener('click',function(e){e.stopPropagation();paused=!paused;vs.forEach(function(v){paused?v.pause():v.play().catch(function(){})});if(!paused)sync();setPP()});
-  setInterval(function(){if(paused)return;if(Math.abs(vs[0].currentTime-vs[1].currentTime)>.2)vs[0].currentTime=vs[1].currentTime},1500);
+  var pp=hfE.querySelector('.pp'),PAUSE='<svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>',PLAY='<svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg>';
+  function setPP(){pp.innerHTML=fv.paused?PLAY:PAUSE;pp.setAttribute('aria-label',fv.paused?'영상 재생':'영상 일시정지')}setPP();
+  pp.addEventListener('click',function(e){e.stopPropagation();fv.paused?fv.play().catch(function(){}):fv.pause();setTimeout(setPP,50)});
+  fv.addEventListener('play',setPP);fv.addEventListener('pause',setPP);
   var side=b.querySelector('.side'),g=b.querySelector('.g'),h2=b.querySelector('.head h2'),cur='all',items=[];
   function render(){
     side.innerHTML='<h4>카테고리</h4><button data-k="all" class="'+(cur=='all'?'on':'')+'">전체 상품</button>'+CATS.map(function(c){return '<button data-k="'+c[0]+'" class="'+(cur==c[0]?'on':'')+'">'+c[1]+'</button>'}).join('');
