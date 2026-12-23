@@ -154,7 +154,7 @@ function start(){
   var mk='';function veilMask(Wh,Hh,lx,ly,lw,lh){var key=[Wh,Hh,lx,ly,lw].map(Math.round).join(',');if(key===mk)return;mk=key;
     var svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+Wh+'" height="'+Hh+'" viewBox="0 0 '+Wh+' '+Hh+'"><defs><mask id="m" maskUnits="userSpaceOnUse" x="0" y="0" width="'+Wh+'" height="'+Hh+'"><rect width="'+Wh+'" height="'+Hh+'" fill="#fff"/><g transform="translate('+lx+' '+ly+') scale('+(lw/768)+' '+(lh/164)+')" fill="#000"><path fill-rule="evenodd" d="'+DARK+'"/><path d="'+LEAF+'"/></g></mask></defs><rect width="'+Wh+'" height="'+Hh+'" fill="#000" mask="url(#m)"/></svg>';
     var u='url("data:image/svg+xml,'+encodeURIComponent(svg)+'")';veil.style.webkitMaskImage=u;veil.style.maskImage=u;veil.style.webkitMaskSize=Wh+'px '+Hh+'px';veil.style.maskSize=Wh+'px '+Hh+'px'}
-  var A1={x:710/1920,y:488/1080,w:490/1920},A2={x:722/1920,y:490/1080,w:446/1920},INTRO=1.95,OUT=39.4,OUTLOGO=40.6,st=null;
+  var A1={x:709.5/1920,y:487.5/1080,w:490.0/1920},A2={x:722.25/1920,y:489/1080,w:452.67/1920},INTRO=1.95,OUT=39.4,OUTLOGO=40.6,st=null;
   var stE=hfE.querySelector('.stage'),ov=lgE.querySelector('.ov'),lt=ov.querySelector('.lt'),vx=veil.getContext('2d'),tf=null,snap=false;addEventListener('resize',function(){snap=true});
   function place(){var hr=stE.getBoundingClientRect(),lr=lgE.getBoundingClientRect(),Wh=hr.width,Hh=hr.height,lx=lr.left-hr.left,ly=lr.top-hr.top,lw=lr.width,lh=lr.height,t=fv.currentTime;
     veilMask(Wh,Hh,lx,ly,lw,lh);
