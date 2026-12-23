@@ -22,6 +22,8 @@ html.lmb-on #lm-sv,html.lmb-on ${LIST_SEC}{display:none!important}
 #lmb .hf .lg{overflow:hidden;-webkit-mask-image:url("${MASK}");mask-image:url("${MASK}");-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
 #lmb .hf .lg video{position:absolute;left:0;top:0;width:100%;height:auto;aspect-ratio:16/9;transform-origin:0 0;will-change:transform}
 #lmb .hf .lg video.go{transition:transform 1.1s cubic-bezier(.65,0,.25,1)}
+#lmb .hf .lg .ov{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none}
+#lmb .hf .lg .ov.fd{transition:opacity .45s ease}
 #lmb .hf .lg svg{position:absolute;inset:0;width:100%;height:100%}
 #lmb .hf .sub{position:relative;margin:clamp(24px,4vh,48px) 0 0;font-size:22px;font-weight:700;letter-spacing:-.01em;text-align:center}
 #lmb .wrap{max-width:1480px;margin:0 auto;padding:24px 40px 90px;display:grid;grid-template-columns:200px 1fr;gap:48px}
@@ -135,7 +137,7 @@ function start(){
   var vid=mob?VID720:VID1080;
   var b=document.createElement('div');b.id='lmb';
   b.innerHTML='<section class="hf"><video class="bg" muted playsinline autoplay loop preload="auto" src="'+vid+'" aria-hidden="true"></video><div class="wash"></div>'+
-   '<div class="lg" role="img" aria-label="lifemeal"><video muted playsinline autoplay loop preload="auto" src="'+vid+'"></video></div>'+
+   '<div class="lg" role="img" aria-label="lifemeal"><video muted playsinline autoplay loop preload="auto" src="'+vid+'"></video><svg class="ov" viewBox="0 0 768 164" preserveAspectRatio="none" aria-hidden="true"><path class="lt" fill-rule="evenodd" fill="#fff" d="'+DARK+'"/><path fill="#8DC63F" d="'+LEAF+'"/></svg></div>'+
    '<p class="sub">자연의 재료를 한 잔에 — 라이프밀 전체 상품</p><p class="hint">'+(mob?'로고를 누르면 영상이 보여요':'로고에 마우스를 올리면 영상이 보여요')+'</p><button type="button" class="pp" aria-label="영상 일시정지"></button></section>'+
    '<div class="wrap"><aside class="side"></aside><div><div class="head"><h2>전체 상품</h2></div><div class="g"></div></div></div>'+
    '<div class="news"><div><h3>새 상품과 할인 소식을<br>카카오톡으로 먼저 받아 보세요</h3><a href="https://pf.kakao.com/_DLVYn/friend" target="_blank" rel="noopener">카카오톡 채널 추가</a></div></div>';
@@ -146,11 +148,16 @@ function start(){
   if(mob){lgE.addEventListener('click',function(){sync();hfE.classList.toggle('rv')});hfE.querySelector('.bg').addEventListener('click',function(){hfE.classList.remove('rv')})}
   else{lgE.addEventListener('mouseenter',function(){sync();hfE.classList.add('rv')});lgE.addEventListener('mouseleave',function(){hfE.classList.remove('rv')})}
   /* 영상 첫 장면(초록 화면 + 흰 로고)일 때 영상 속 로고를 사이트 로고 크기에 딱 맞춤 → 끝나면 줌아웃 */
-  var LX=710/1920,LY=488/1080,LW=490/1920,INTRO=1.95,inIntro=null;
-  function place(){var W=lgE.clientWidth,H=lgE.clientHeight,vh=W*9/16,fv=vs[1],t=fv.currentTime,on=t<INTRO;
-    if(on!==inIntro){fv.classList.toggle('go',!on);inIntro=on}
-    if(on){var k=1/LW;fv.style.transform='translate('+(-LX*W*k)+'px,'+(-LY*vh*k)+'px) scale('+k+')';vs[0].style.opacity='.12'}
-    else{fv.style.transform='translate(0px,'+((H-vh)/2)+'px) scale(1)';vs[0].style.opacity=''}
+  var A1={x:710/1920,y:488/1080,w:490/1920},A2={x:722/1920,y:490/1080,w:446/1920},INTRO=1.95,OUT=39.4,OUTLOGO=40.6,st=null;
+  var ov=lgE.querySelector('.ov'),lt=ov.querySelector('.lt');
+  function place(){var W=lgE.clientWidth,H=lgE.clientHeight,vh=W*9/16,fv=vs[1],t=fv.currentTime;
+    var s2=t<INTRO?'in':(t>=OUT?'out':'mid');
+    if(s2!==st){fv.classList.toggle('go',s2!=='in');ov.classList.toggle('fd',s2!=='in');lt.setAttribute('fill',s2==='in'?'#fff':'#045541');st=s2}
+    var A=s2==='in'?A1:(s2==='out'?A2:null);
+    if(A){var k=1/A.w;fv.style.transform='translate('+(-A.x*W*k)+'px,'+(-A.y*vh*k)+'px) scale('+k+')'}
+    else fv.style.transform='translate(0px,'+((H-vh)/2)+'px) scale(1)';
+    ov.style.opacity=(s2==='in'||(s2==='out'&&t>=OUTLOGO))?'1':'0';
+    vs[0].style.opacity=s2==='in'?'.12':'';
     requestAnimationFrame(place)}
   requestAnimationFrame(place);
   var pp=hfE.querySelector('.pp'),PAUSE='<svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>',PLAY='<svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg>',paused=false;
