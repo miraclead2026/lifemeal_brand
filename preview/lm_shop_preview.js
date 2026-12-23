@@ -65,10 +65,10 @@ html.lmb-on #lm-sv,html.lmb-on ${LIST_SEC}{display:none!important}
 #lmb .hf.rv .hint{opacity:0}
 @media (max-width:767px){#lmb .hf .hint{bottom:10px;font-size:12px}}
 
-#lmb .hf .pp{position:absolute;right:28px;bottom:24px;z-index:3;width:48px;height:48px;border-radius:50%;border:0;background:rgba(31,45,37,.72);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;backdrop-filter:blur(4px);transition:background .2s}
+#lmb .hf .pp{position:absolute;left:28px;bottom:24px;z-index:3;width:48px;height:48px;border-radius:50%;border:0;background:rgba(31,45,37,.72);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;backdrop-filter:blur(4px);transition:background .2s}
 #lmb .hf .pp:hover{background:rgba(31,45,37,.92)}
 #lmb .hf .pp svg{width:18px;height:18px;fill:#fff}
-@media (max-width:767px){#lmb .hf .pp{right:14px;bottom:12px;width:40px;height:40px}#lmb .hf .pp svg{width:15px;height:15px}}
+@media (max-width:767px){#lmb .hf .pp{left:14px;bottom:12px;width:40px;height:40px}#lmb .hf .pp svg{width:15px;height:15px}}
 @media (max-width:767px){
 #lmb .hf{min-height:0;padding:44px 0 34px}
 #lmb .hf .lg{width:94vw}
