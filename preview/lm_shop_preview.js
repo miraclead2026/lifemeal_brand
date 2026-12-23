@@ -122,6 +122,7 @@ function start(){
    '<div class="wrap"><aside class="side"></aside><div><div class="head"><h2>전체 상품</h2></div><div class="g"></div></div></div>'+
    '<div class="news"><div><h3>새 상품과 할인 소식을<br>카카오톡으로 먼저 받아 보세요</h3><a href="https://pf.kakao.com/_DLVYn/friend" target="_blank" rel="noopener">카카오톡 채널 추가</a></div></div>';
   anchor.parentNode.insertBefore(b,anchor);
+  var off=topH()-(b.getBoundingClientRect().top+scrollY);if(off>0){var hf=b.querySelector('.hf');hf.style.paddingTop=(off+(mob?28:40))+'px'}
   var vs=b.querySelectorAll('.hf video');vs.forEach(function(v){v.play().catch(function(){})});
   setInterval(function(){if(Math.abs(vs[0].currentTime-vs[1].currentTime)>.2)vs[0].currentTime=vs[1].currentTime},1500);
   var side=b.querySelector('.side'),g=b.querySelector('.g'),h2=b.querySelector('.head h2'),cur='all',items=[];
