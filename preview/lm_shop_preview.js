@@ -62,7 +62,7 @@ html.lmb-on #lm-sv,html.lmb-on ${LIST_SEC}{display:none!important}
 #lmb .hf.rv .veil{opacity:0}
 #lmb .hf.rv .lg .ov{opacity:0!important}
 #lmb .hf.rv .sub{color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.45)}
-#lmb .hf .hint{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);font-size:13px;color:#7C877F;letter-spacing:.02em;transition:opacity .5s}
+#lmb .hf .hint{position:absolute;z-index:3;left:50%;bottom:22px;transform:translateX(-50%);font-size:13px;color:#7C877F;letter-spacing:.02em;transition:opacity .5s}
 #lmb .hf.rv .hint{opacity:0}
 @media (max-width:767px){#lmb .hf .hint{bottom:10px;font-size:12px}}
 
