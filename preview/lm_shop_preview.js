@@ -64,6 +64,11 @@ html.lmb-on #lm-sv,html.lmb-on ${LIST_SEC}{display:none!important}
 #lmb .hf .hint{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);font-size:13px;color:#7C877F;letter-spacing:.02em;transition:opacity .5s}
 #lmb .hf.rv .hint{opacity:0}
 @media (max-width:767px){#lmb .hf .hint{bottom:10px;font-size:12px}}
+
+#lmb .hf .pp{position:absolute;right:28px;bottom:24px;z-index:3;width:48px;height:48px;border-radius:50%;border:0;background:rgba(31,45,37,.72);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;backdrop-filter:blur(4px);transition:background .2s}
+#lmb .hf .pp:hover{background:rgba(31,45,37,.92)}
+#lmb .hf .pp svg{width:18px;height:18px;fill:#fff}
+@media (max-width:767px){#lmb .hf .pp{right:14px;bottom:12px;width:40px;height:40px}#lmb .hf .pp svg{width:15px;height:15px}}
 @media (max-width:767px){
 #lmb .hf{min-height:0;padding:44px 0 34px}
 #lmb .hf .lg{width:94vw}
@@ -129,7 +134,7 @@ function start(){
   var b=document.createElement('div');b.id='lmb';
   b.innerHTML='<section class="hf"><video class="bg" muted playsinline autoplay loop preload="auto" src="'+vid+'" aria-hidden="true"></video><div class="wash"></div>'+
    '<div class="lg" role="img" aria-label="lifemeal"><video muted playsinline autoplay loop preload="auto" src="'+vid+'"></video><svg viewBox="0 0 768 164" preserveAspectRatio="none" aria-hidden="true"><path fill="#8DC63F" d="'+LEAF+'"/></svg></div>'+
-   '<p class="sub">자연의 재료를 한 잔에 — 라이프밀 전체 상품</p><p class="hint">'+(mob?'로고를 누르면 영상이 보여요':'로고에 마우스를 올리면 영상이 보여요')+'</p></section>'+
+   '<p class="sub">자연의 재료를 한 잔에 — 라이프밀 전체 상품</p><p class="hint">'+(mob?'로고를 누르면 영상이 보여요':'로고에 마우스를 올리면 영상이 보여요')+'</p><button type="button" class="pp" aria-label="영상 일시정지"></button></section>'+
    '<div class="wrap"><aside class="side"></aside><div><div class="head"><h2>전체 상품</h2></div><div class="g"></div></div></div>'+
    '<div class="news"><div><h3>새 상품과 할인 소식을<br>카카오톡으로 먼저 받아 보세요</h3><a href="https://pf.kakao.com/_DLVYn/friend" target="_blank" rel="noopener">카카오톡 채널 추가</a></div></div>';
   anchor.parentNode.insertBefore(b,anchor);
@@ -138,7 +143,10 @@ function start(){
   var hfE=b.querySelector('.hf'),lgE=hfE.querySelector('.lg');function sync(){vs[0].currentTime=vs[1].currentTime}
   if(mob){lgE.addEventListener('click',function(){sync();hfE.classList.toggle('rv')});hfE.querySelector('.bg').addEventListener('click',function(){hfE.classList.remove('rv')})}
   else{lgE.addEventListener('mouseenter',function(){sync();hfE.classList.add('rv')});lgE.addEventListener('mouseleave',function(){hfE.classList.remove('rv')})}
-  setInterval(function(){if(Math.abs(vs[0].currentTime-vs[1].currentTime)>.2)vs[0].currentTime=vs[1].currentTime},1500);
+  var pp=hfE.querySelector('.pp'),PAUSE='<svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>',PLAY='<svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg>',paused=false;
+  function setPP(){pp.innerHTML=paused?PLAY:PAUSE;pp.setAttribute('aria-label',paused?'영상 재생':'영상 일시정지')}setPP();
+  pp.addEventListener('click',function(e){e.stopPropagation();paused=!paused;vs.forEach(function(v){paused?v.pause():v.play().catch(function(){})});if(!paused)sync();setPP()});
+  setInterval(function(){if(paused)return;if(Math.abs(vs[0].currentTime-vs[1].currentTime)>.2)vs[0].currentTime=vs[1].currentTime},1500);
   var side=b.querySelector('.side'),g=b.querySelector('.g'),h2=b.querySelector('.head h2'),cur='all',items=[];
   function render(){
     side.innerHTML='<h4>카테고리</h4><button data-k="all" class="'+(cur=='all'?'on':'')+'">전체 상품</button>'+CATS.map(function(c){return '<button data-k="'+c[0]+'" class="'+(cur==c[0]?'on':'')+'">'+c[1]+'</button>'}).join('');
