@@ -100,7 +100,7 @@ function card(it){
   return '<a class="c" href="'+it.href+'"><div class="im">'+(it.badge?'<span class="pill'+(it.badge=='MD PICK'?' md':'')+'">'+it.badge+'</span>':'')+
   '<img src="'+main+'" alt="" loading="lazy">'+(alt?'<img class="h2" src="'+alt+'" alt="" loading="lazy">':'')+'</div><div class="tx">'+
   (it.cat?'<p class="cat">'+catName(it.cat)+'</p>':'')+'<p class="nm">'+s[0]+'</p>'+(s[1]?'<p class="sp">'+s[1]+'</p>':'<p class="sp"></p>')+
-  '<p class="pr">'+(pc?'<span class="pc">'+pc+'%</span>':'')+'<span class="now">'+won(it.price)+'</span>'+(pc?'<del>'+won(it.org)+'</del>':'')+'</p>'+
+  '<p class="pr">'+(pc?'<span class="pc">'+pc+'%</span>':'')+'<span class="now">'+won(it.price)+'</span>'+(it.org>it.price?'<del>'+won(it.org)+'</del>':'')+'</p>'+
   (it.rt?'<p class="rt"><b>★</b> '+it.rt[0]+' · 구매평 '+it.rt[1]+'</p>':'')+
   '<div class="tags">'+(it.free?'<span>무료배송</span>':'<span>2개부터 무료배송</span>')+'<span>오늘출발</span></div></div></a>';
 }
