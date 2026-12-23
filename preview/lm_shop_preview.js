@@ -70,6 +70,13 @@ html.lmb-on #lm-sv,html.lmb-on ${LIST_SEC}{display:none!important}
 #lmb .hf .pp:hover{background:rgba(31,45,37,.92)}
 #lmb .hf .pp svg{width:18px;height:18px;fill:#fff}
 @media (max-width:767px){#lmb .hf .pp{left:14px;bottom:12px;width:40px;height:40px}#lmb .hf .pp svg{width:15px;height:15px}}
+
+/* 12/23 카테고리 사이드바 없앰 → 얇은 라벨 줄(왼쪽 전체 상품 · 오른쪽 LIFEMEAL) */
+#lmb .wrap{display:block!important;max-width:1480px;padding:8px 40px 90px}
+#lmb .side,#lmb .head{display:none!important}
+#lmb .bar{display:flex;justify-content:space-between;align-items:center;padding:14px 0 14px;margin:0 0 44px;border-bottom:1px solid #1F2D25;font-size:15px;font-weight:600;color:#1F2D25;letter-spacing:.01em}
+#lmb .bar .bl{font-family:Montserrat,sans-serif;font-weight:600;letter-spacing:.14em;font-size:14px}
+@media (max-width:767px){#lmb .wrap{padding:4px 16px 60px}#lmb .bar{font-size:14px;margin-bottom:24px;padding:12px 0}#lmb .bar .bl{font-size:12px}}
 @media (max-width:767px){
 #lmb .hf{min-height:0;padding:44px 0 34px}
 #lmb .hf .lg{width:94vw}
@@ -136,7 +143,7 @@ function start(){
   b.innerHTML='<section class="hf"><div class="stage"><video class="vd" muted playsinline autoplay loop preload="auto" src="'+vid+'"></video><canvas class="veil" aria-hidden="true"></canvas></div><div class="btm"></div>'+
    '<div class="lg" role="img" aria-label="lifemeal"><svg class="ov" viewBox="0 0 768 164" preserveAspectRatio="none" aria-hidden="true"><path class="lt" fill-rule="evenodd" fill="#fff" d="'+DARK+'"/><path fill="#8DC63F" d="'+LEAF+'"/></svg></div>'+
    '<p class="sub">자연의 재료를 한 잔에 — 라이프밀 전체 상품</p><p class="hint">'+(mob?'로고를 누르면 영상이 보여요':'로고에 마우스를 올리면 영상이 보여요')+'</p><button type="button" class="pp" aria-label="영상 일시정지"></button></section>'+
-   '<div class="wrap"><aside class="side"></aside><div><div class="head"><h2>전체 상품</h2></div><div class="g"></div></div></div>'+
+   '<div class="wrap"><aside class="side"></aside><div><div class="bar"><span>전체 상품</span><span class="bl">LIFEMEAL</span></div><div class="head"><h2>전체 상품</h2></div><div class="g"></div></div></div>'+
    '<div class="news"><div><h3>새 상품과 할인 소식을<br>카카오톡으로 먼저 받아 보세요</h3><a href="https://pf.kakao.com/_DLVYn/friend" target="_blank" rel="noopener">카카오톡 채널 추가</a></div></div>';
   anchor.parentNode.insertBefore(b,anchor);
   var off=topH()-(b.getBoundingClientRect().top+scrollY);if(off>0){var hf=b.querySelector('.hf');hf.style.paddingTop=(off+(mob?60:56))+'px'}
