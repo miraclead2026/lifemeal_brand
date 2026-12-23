@@ -90,6 +90,7 @@ html.lmb-on #lm-sv,html.lmb-on ${LIST_SEC}{display:none!important}
 #lmb .tools .sch input{flex:1;min-width:0;border:0;outline:0;background:none;font:inherit;font-size:15px;color:#1F2D25}
 #lmb .tools .sch:focus-within{border-color:#1F4D3A}
 #lmb .tools .srt{height:44px;padding:0 36px 0 14px;border:1px solid #D5DDD3;border-radius:10px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%231F2D25' stroke-width='1.6' fill='none'/%3E%3C/svg%3E") no-repeat right 14px center;-webkit-appearance:none;appearance:none;font:inherit;font-size:15px;color:#1F2D25;cursor:pointer}
+#lmb .wrap .hint{margin:-14px 0 20px;text-align:right;font-size:14px;color:#3E7B3A}
 #lmb .none{text-align:center;color:#7C877F;font-size:17px;padding:60px 0}
 @media (max-width:767px){#lmb .tools{gap:8px;margin-bottom:18px}#lmb .tools .sch{flex:1;width:auto;height:42px}#lmb .tools .sch input,#lmb .tools .srt{font-size:16px}#lmb .tools .srt{height:42px;padding:0 32px 0 12px}}
 @media (max-width:767px){
@@ -120,6 +121,24 @@ html.lmb-on #lm-sv,html.lmb-on ${LIST_SEC}{display:none!important}
 #lmb .news a{font-size:16px;padding:13px 20px}
 }`;
 
+
+/* ── 검색: 오타·비슷한 말·한/영 자판 실수도 찾기 ── */
+var CHO='ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ',JUNG=['ㅏ','ㅐ','ㅑ','ㅒ','ㅓ','ㅔ','ㅕ','ㅖ','ㅗ','ㅗㅏ','ㅗㅐ','ㅗㅣ','ㅛ','ㅜ','ㅜㅓ','ㅜㅔ','ㅜㅣ','ㅠ','ㅡ','ㅡㅣ','ㅣ'],JONG=['','ㄱ','ㄲ','ㄱㅅ','ㄴ','ㄴㅈ','ㄴㅎ','ㄷ','ㄹ','ㄹㄱ','ㄹㅁ','ㄹㅂ','ㄹㅅ','ㄹㅌ','ㄹㅍ','ㄹㅎ','ㅁ','ㅂ','ㅂㅅ','ㅅ','ㅆ','ㅇ','ㅈ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ'];
+var CJ={'ㄳ':'ㄱㅅ','ㄵ':'ㄴㅈ','ㄶ':'ㄴㅎ','ㄺ':'ㄹㄱ','ㄻ':'ㄹㅁ','ㄼ':'ㄹㅂ','ㄽ':'ㄹㅅ','ㄾ':'ㄹㅌ','ㄿ':'ㄹㅍ','ㅀ':'ㄹㅎ','ㅄ':'ㅂㅅ','ㅘ':'ㅗㅏ','ㅙ':'ㅗㅐ','ㅚ':'ㅗㅣ','ㅝ':'ㅜㅓ','ㅞ':'ㅜㅔ','ㅟ':'ㅜㅣ','ㅢ':'ㅡㅣ'};
+var KB={q:'ㅂ',w:'ㅈ',e:'ㄷ',r:'ㄱ',t:'ㅅ',y:'ㅛ',u:'ㅕ',i:'ㅑ',o:'ㅐ',p:'ㅔ',a:'ㅁ',s:'ㄴ',d:'ㅇ',f:'ㄹ',g:'ㅎ',h:'ㅗ',j:'ㅓ',k:'ㅏ',l:'ㅣ',z:'ㅋ',x:'ㅌ',c:'ㅊ',v:'ㅍ',b:'ㅠ',n:'ㅜ',m:'ㅡ',Q:'ㅃ',W:'ㅉ',E:'ㄸ',R:'ㄲ',T:'ㅆ',O:'ㅒ',P:'ㅖ'};
+var SYN=[['쉐이크','셰이크','쉐잌','쉐익','shake'],['프로틴','단백질','protein','프로테인'],['생식','선식','미숫가루','곡물가루'],['샐러드','셀러드','셀라드','salad','야채','채소'],['견과','넛츠','너트','넛','nut','아몬드','호두'],['젤리','제리','jelly','스틱'],['그래놀라','그라놀라','granola','시리얼','씨리얼'],['콜라겐','collagen','꼴라겐'],['선물','기프트','gift','선물세트','명절'],['체험','샘플','체험팩','맛보기'],['누룽지','호룽지','숭늉'],['초코','초콜릿','쵸코','choco'],['바나나','banana'],['단호박','호박','고구마'],['식사대용','한끼','다이어트','아침'],['푸룬','프룬','prune','변비','식이섬유'],['비타민','비타','vita'],['과일칩','과일','동결건조'],['프로틴바','단백질바','에너지바','바']];
+function jamo(t){var o='';for(var i=0;i<t.length;i++){var c=t.charCodeAt(i);if(c>=0xAC00&&c<=0xD7A3){c-=0xAC00;o+=CHO[Math.floor(c/588)]+JUNG[Math.floor((c%588)/28)]+JONG[c%28]}else{var ch=t[i];o+=CJ[ch]||ch}}return o}
+function norm(t){return String(t||'').toLowerCase().replace(/[\s·\-_.,()\[\]]+/g,'')}
+function kb2j(t){if(!/^[a-zA-Z]+$/.test(t))return '';var o='';for(var i=0;i<t.length;i++){var k=KB[t[i]]||KB[t[i].toLowerCase()];if(!k)return '';o+=k}return o}
+function apx(p,t){var m=p.length,n=t.length;if(!m)return 0;var prev=new Array(n+1).fill(0),cur=new Array(n+1);for(var i=1;i<=m;i++){cur[0]=i;for(var j=1;j<=n;j++){var c=p[i-1]===t[j-1]?0:1;cur[j]=Math.min(prev[j-1]+c,prev[j]+1,cur[j-1]+1)}var tmp=prev;prev=cur;cur=tmp}var best=m;for(var j=0;j<=n;j++)if(prev[j]<best)best=prev[j];return best}
+function expand(kw){var out=[kw];SYN.forEach(function(g){var hit=g.some(function(w){w=norm(w);var a=jamo(w),c=jamo(kw);return w.indexOf(kw)>-1&&kw.length>=2||kw.indexOf(w)>-1&&w.length>=2||(kw.length>=2&&a[0]===c[0]&&Math.abs(a.length-c.length)<=1&&apx(c,a)<=1)});if(hit)g.forEach(function(w){w=norm(w);if(out.indexOf(w)<0)out.push(w)})});return out}
+function score(it,kw){ /* 0=딱 맞음, 1=비슷한 말, 2=오타 비슷, -1=없음 */
+  var hay=norm(it.name+' '+(catName(it.cat)||'')),hj=jamo(hay);
+  if(hay.indexOf(kw)>-1)return 0;
+  var kj=kb2j(kw);if(kj&&hj.indexOf(kj)>-1)return 0;
+  var ex=expand(kw);for(var i=1;i<ex.length;i++)if(hay.indexOf(ex[i])>-1)return 1;
+  var q=kj||jamo(kw),L=q.length;if(L<4)return -1;var lim=L<=6?1:(L<=10?2:3),d=apx(q,hj);
+  return d<=lim?2+d:-1}
 function won(n){return Number(n).toLocaleString('ko-KR')+'원'}
 function split(n){var m=n.match(/\s(\d+(?:\.\d+)?\s?(?:g|kg|ml)\b.*)$/i);return m?[n.slice(0,m.index),m[1]]:[n,'']}
 function catName(k){for(var i=0;i<CATS.length;i++)if(CATS[i][0]==k)return CATS[i][1];return ''}
@@ -158,7 +177,7 @@ function start(){
   b.innerHTML='<section class="hf"><div class="stage"><video class="vd" muted playsinline autoplay loop preload="auto" src="'+vid+'"></video><canvas class="veil" aria-hidden="true"></canvas></div><div class="btm"></div>'+
    '<div class="lg" role="img" aria-label="lifemeal"><svg class="ov" viewBox="0 0 768 164" preserveAspectRatio="none" aria-hidden="true"><path class="lt" fill-rule="evenodd" fill="#fff" d="'+DARK+'"/><path fill="#8DC63F" d="'+LEAF+'"/></svg></div>'+
    '<p class="sub">자연의 재료를 한 잔에 — 라이프밀 전체 상품</p><p class="hint">'+(mob?'로고를 누르면 영상이 보여요':'로고에 마우스를 올리면 영상이 보여요')+'</p><button type="button" class="pp" aria-label="영상 일시정지"></button></section>'+
-   '<div class="wrap"><aside class="side"></aside><div><div class="bar"><div class="bc"></div><span class="bl">LIFEMEAL</span></div><div class="tools"><label class="sch"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="1.7"/><path d="m16 16 4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><input type="search" placeholder="상품명으로 검색" aria-label="상품 검색" autocomplete="off"></label><select class="srt" aria-label="정렬 바꾸기"><option value="recent">등록순</option><option value="ai_recommend">AI 추천순</option><option value="like">인기순</option><option value="min_price">낮은가격순</option><option value="max_price">높은가격순</option><option value="comment" selected>상품평 많은순</option><option value="abc">이름순</option><option value="descabc">이름역순</option></select></div><p class="none" hidden>검색 결과가 없어요</p><div class="head"><h2>전체 상품</h2></div><div class="g"></div></div></div>'+
+   '<div class="wrap"><aside class="side"></aside><div><div class="bar"><div class="bc"></div><span class="bl">LIFEMEAL</span></div><div class="tools"><label class="sch"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="1.7"/><path d="m16 16 4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><input type="search" placeholder="상품명으로 검색" aria-label="상품 검색" autocomplete="off"></label><select class="srt" aria-label="정렬 바꾸기"><option value="recent">등록순</option><option value="ai_recommend">AI 추천순</option><option value="like">인기순</option><option value="min_price">낮은가격순</option><option value="max_price">높은가격순</option><option value="comment" selected>상품평 많은순</option><option value="abc">이름순</option><option value="descabc">이름역순</option></select></div><p class="hint" hidden></p><p class="none" hidden>검색 결과가 없어요</p><div class="head"><h2>전체 상품</h2></div><div class="g"></div></div></div>'+
    '<div class="news"><div><h3>새 상품과 할인 소식을<br>카카오톡으로 먼저 받아 보세요</h3><a href="https://pf.kakao.com/_DLVYn/friend" target="_blank" rel="noopener">카카오톡 채널 추가</a></div></div>';
   anchor.parentNode.insertBefore(b,anchor);
   var off=topH()-(b.getBoundingClientRect().top+scrollY);if(off>0){var hf=b.querySelector('.hf');hf.style.paddingTop=(off+(mob?60:56))+'px'}
@@ -198,7 +217,7 @@ function start(){
   pp.addEventListener('click',function(e){e.stopPropagation();fv.paused?fv.play().catch(function(){}):fv.pause();setTimeout(setPP,50)});
   fv.addEventListener('play',setPP);fv.addEventListener('pause',setPP);
   var side=b.querySelector('.side'),g=b.querySelector('.g'),h2=b.querySelector('.head h2'),bc=b.querySelector('.bar .bc'),cur=(function(){var q=new URLSearchParams(location.search).get('cat');return CATS.some(function(c){return c[0]==q})?q:'all'})(),items=[];
-  var sch=b.querySelector('.tools input'),srt=b.querySelector('.tools .srt'),noneE=b.querySelector('.none'),ORD={},sortK='comment';
+  var sch=b.querySelector('.tools input'),srt=b.querySelector('.tools .srt'),noneE=b.querySelector('.none'),hintE=b.querySelector('.wrap .hint'),ORD={},sortK='comment';
   ORD.comment=order.slice();
   function sortList(l){var a=l.slice();
     if(sortK=='min_price')return a.sort(function(x,y){return x.price-y.price});
@@ -215,9 +234,9 @@ function start(){
     side.innerHTML='<h4>카테고리</h4><button data-k="all" class="'+(cur=='all'?'on':'')+'">전체 상품</button>'+CATS.map(function(c){return '<button data-k="'+c[0]+'" class="'+(cur==c[0]?'on':'')+'">'+c[1]+'</button>'}).join('');
     h2.textContent=cur=='all'?'전체 상품':catName(cur);
     bc.innerHTML='<button type="button" data-k="all" class="'+(cur=='all'?'on':'')+'">전체 상품</button>'+CATS.map(function(c){return '<button type="button" data-k="'+c[0]+'" class="'+(cur==c[0]?'on':'')+'">'+(c[0]=='39'?'GIFT':c[1])+'</button>'}).join('');
-    var kw=(sch.value||'').replace(/\s+/g,'').toLowerCase();
-    var list=(cur=='all'?items:items.filter(function(i){return i.cat==cur})).filter(function(i){return !kw||i.name.replace(/\s+/g,'').toLowerCase().indexOf(kw)>-1});
-    list=sortList(list);
+    var kw=norm(sch.value),base=cur=='all'?items:items.filter(function(i){return i.cat==cur}),list,fz=0;
+    if(kw){var sc=base.map(function(i){return [i,score(i,kw)]}).filter(function(a){return a[1]>=0});fz=sc.filter(function(a){return a[1]>0}).length;if(sc.some(function(a){return a[1]<=1}))sc=sc.filter(function(a){return a[1]<=1});fz=sc.filter(function(a){return a[1]>0}).length;var exact=sortList(sc.filter(function(a){return a[1]==0}).map(function(a){return a[0]})),nearA=sc.filter(function(a){return a[1]>0}),near=sortList(nearA.map(function(a){return a[0]})).sort(function(x,y){var sx=nearA.filter(function(a){return a[0]===x})[0][1],sy=nearA.filter(function(a){return a[0]===y})[0][1];return sx-sy});list=exact.concat(near);hintE.hidden=!(fz>0);hintE.textContent=exact.length?'비슷한 상품도 함께 보여드려요':'\u2018'+sch.value.trim()+'\u2019와(과) 비슷한 상품이에요'}
+    else{list=sortList(base);hintE.hidden=true}
     g.innerHTML=list.map(card).join('');noneE.hidden=list.length>0;
   }
   bc.addEventListener('click',function(e){var x=e.target.closest('button');if(!x)return;cur=x.dataset.k;render();try{var u=new URL(location.href);if(cur=='all')u.searchParams.delete('cat');else u.searchParams.set('cat',cur);history.replaceState(null,'',u)}catch(er){}var on=bc.querySelector('.on');if(on)on.scrollIntoView({block:'nearest',inline:'center'});var y=b.querySelector('.bar').getBoundingClientRect().top+scrollY-topH()-16;if(scrollY>y)scrollTo({top:y,behavior:'smooth'})});
