@@ -36,9 +36,9 @@ html.lmb-on #lm-sv,html.lmb-on ${LIST_SEC}{display:none!important}
 #lmb .g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
 #lmb .c{display:block;text-decoration:none;color:inherit}
 #lmb .c .im{position:relative;aspect-ratio:1/1;background:#fff;border-radius:22px;overflow:hidden}
-#lmb .c .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .35s,transform .5s}
-#lmb .c .im img.h2{opacity:0}
-#lmb .c:hover .im img.h2{opacity:1}
+#lmb .c .im img{position:absolute;inset:0;margin:0;padding:0;width:100%;height:100%;object-fit:cover;transition:opacity .35s,transform .5s}
+#lmb .c .im img.hv2{opacity:0}
+#lmb .c:hover .im img.hv2{opacity:1}
 #lmb .c:hover .im img{transform:scale(1.03)}
 #lmb .c .pill{position:absolute;left:14px;top:14px;z-index:2;font-size:12px;font-weight:800;letter-spacing:.04em;padding:6px 11px;border-radius:99px;background:#F3E3A6;color:#5A4A12}
 #lmb .c .pill.md{background:#DCE8C6;color:#2F4A1E}
@@ -156,7 +156,7 @@ function card(it){
   var s=split(it.name),pc=it.pct||(it.org>it.price?Math.floor((it.org-it.price)/it.org*100):0);
   var main=it.img||it.hov,alt=it.hov&&it.img&&it.hov!=it.img?it.hov:'';
   return '<a class="c" href="'+it.href+'"><div class="im">'+(it.badge?'<span class="pill'+(it.badge=='MD PICK'?' md':'')+'">'+it.badge+'</span>':'')+
-  '<img src="'+main+'" alt="" loading="lazy"'+(alt?' onerror="this.onerror=null;this.src=\''+alt+'\';var n=this.nextElementSibling;if(n)n.remove()"':'')+'>'+(alt?'<img class="h2" src="'+alt+'" alt="" loading="lazy" onerror="this.remove()">':'')+'</div><div class="tx">'+
+  '<img src="'+main+'" alt="" loading="lazy"'+(alt?' onerror="this.onerror=null;this.src=\''+alt+'\';var n=this.nextElementSibling;if(n)n.remove()"':'')+'>'+(alt?'<img class="hv2" src="'+alt+'" alt="" loading="lazy" onerror="this.remove()">':'')+'</div><div class="tx">'+
   (it.cat?'<p class="cat">'+catName(it.cat)+'</p>':'')+'<p class="nm">'+s[0]+'</p>'+(s[1]?'<p class="sp">'+s[1]+'</p>':'<p class="sp"></p>')+
   '<p class="pr">'+(pc?'<span class="pc">'+pc+'%</span>':'')+'<span class="now">'+won(it.price)+'</span>'+(it.org>it.price?'<del>'+won(it.org)+'</del>':'')+'</p>'+
   (it.rt?'<p class="rt"><b>★</b> '+it.rt[0]+' · 구매평 '+it.rt[1]+'</p>':'')+
