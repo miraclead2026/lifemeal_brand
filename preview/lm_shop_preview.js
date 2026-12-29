@@ -239,7 +239,16 @@ function start(){
     else{list=sortList(base);hintE.hidden=true}
     g.innerHTML=list.map(card).join('');noneE.hidden=list.length>0;
   }
-  bc.addEventListener('click',function(e){var x=e.target.closest('button');if(!x)return;cur=x.dataset.k;render();try{var u=new URL(location.href);if(cur=='all')u.searchParams.delete('cat');else u.searchParams.set('cat',cur);history.replaceState(null,'',u)}catch(er){}var on=bc.querySelector('.on');if(on)on.scrollIntoView({block:'nearest',inline:'center'});var y=b.querySelector('.bar').getBoundingClientRect().top+scrollY-topH()-16;if(scrollY>y)scrollTo({top:y,behavior:'smooth'})});
+  var SUB={all:'자연의 재료를 한 잔에 — 라이프밀 전체 상품','25':'물에 타는 30초, 든든한 한 끼 — 생식 한 끼','38':'채소 한 접시를 한 잔으로 — 닥터샐러드','26':'하루 단백질을 가볍게 한 잔 — 단백질 쉐이크','37':'서랍 속 가벼운 한 봉지 — 식물성 간식','39':'마음을 담은 건강한 선물 — GIFT'};
+  var NAVK={'/shop':'all','/25':'25','/26':'26','/37':'37','/39':'39','/38':'38','/38?idx=13':'38'};
+  function navKey(a){var h=(a.getAttribute('href')||'').replace(/^https?:\/\/[^\/]+/,'').replace(/\/(\?|$)/,'$1');return Object.prototype.hasOwnProperty.call(NAVK,h)?NAVK[h]:null}
+  function syncNav(){var se=b.querySelector('.hf .sub');if(se)se.textContent=SUB[cur]||SUB.all;
+    document.querySelectorAll('a[href]').forEach(function(a){if(b.contains(a))return;var k=navKey(a);if(k===null)return;var li=a.parentElement;if(li&&li.classList.contains('lh-item'))li.classList.toggle('on',k==cur);if(li&&/depth-01/.test(li.className)){a.classList.toggle('active',k==cur);a.classList.toggle('active-real',k==cur)}});
+    document.title=(cur=='all'?'전체 상품':catName(cur).replace(' · 체험팩',''))+' | 라이프밀'}
+  function setCat(k,how){cur=k;render();syncNav();try{var u=new URL(location.href);if(cur=='all')u.searchParams.delete('cat');else u.searchParams.set('cat',cur);history.replaceState(null,'',u)}catch(er){}var on=bc.querySelector('.on');if(on)on.scrollIntoView({block:'nearest',inline:'center'});var y=b.querySelector('.bar').getBoundingClientRect().top+scrollY-topH()-16;if(how=='nav'||scrollY>y)scrollTo({top:y,behavior:'smooth'})}
+  bc.addEventListener('click',function(e){var x=e.target.closest('button');if(!x)return;setCat(x.dataset.k)});
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||b.contains(a)||e.metaKey||e.ctrlKey||e.shiftKey)return;var k=navKey(a);if(k===null)return;e.preventDefault();e.stopPropagation();
+    var dr=document.querySelector('.lm-mnav.open,.lh-drawer.open,[class*=drawer].open');if(dr)dr.classList.remove('open');document.documentElement.classList.remove('lm-menu-open');document.body.classList.remove('lm-menu-open');setCat(k,'nav')},true);
   side.addEventListener('click',function(e){var x=e.target.closest('button');if(!x)return;cur=x.dataset.k;render();var y=b.querySelector('.wrap').getBoundingClientRect().top+scrollY-topH()-10;if(scrollY>y)scrollTo({top:y,behavior:'smooth'})});
   Promise.all(CATS.map(function(c){return fetch('/'+c[0],{credentials:'same-origin'}).then(function(r){return r.text()}).then(function(h){var d=new DOMParser().parseFromString(h,'text/html');var out=[];d.querySelectorAll('.shop-item').forEach(function(el){var it=parse(el,c[0]);if(it)out.push(it)});return out}).catch(function(){return []})})).then(function(arr){
     var map={};live.forEach(function(it){map[it.idx]=it});arr.forEach(function(l){l.forEach(function(it){if(!map[it.idx])map[it.idx]=it;else if(!map[it.idx].cat)map[it.idx].cat=it.cat})});
@@ -247,7 +256,7 @@ function start(){
     all.sort(function(a,c){var ia=order.indexOf(a.idx),ic=order.indexOf(c.idx);return (ia<0?999:ia)-(ic<0?999:ic)});
     items=all;render();
   });
-  items=live;render();
+  items=live;render();syncNav();
 }
 start();
 })();
