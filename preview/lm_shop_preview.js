@@ -35,6 +35,7 @@ html.lmb-on #lm-sv,html.lmb-on ${LIST_SEC}{display:none!important}
 #lmb .head h2{font-size:30px;font-weight:800;margin:6px 0 22px;letter-spacing:-.02em}
 #lmb .g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
 #lmb .c{display:block;text-decoration:none;color:inherit}
+#lmhdr .lh-nav > .lh-item.on > a{color:#FF9440!important}
 #lmb .c .im{position:relative;aspect-ratio:1/1;background:#fff;border-radius:22px;overflow:hidden}
 #lmb .c .im img{position:absolute;inset:0;margin:0;padding:0;width:100%;height:100%;object-fit:cover;transition:opacity .35s,transform .5s}
 #lmb .c .im img.hv2{opacity:0}
