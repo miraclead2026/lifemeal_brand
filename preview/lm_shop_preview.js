@@ -284,11 +284,12 @@ function start(){
     items=all;render();
   });
   items=live;render();syncNav();
+  (function(){var st=document.createElement('style');st.id='lm-hideoldftr';st.textContent='#lm-ftr{display:none!important}';document.head.appendChild(st)})();
   /* 12/31 메인 숲 푸터를 /shop에도: 메인 Header Code의 푸터 만드는 코드를 그대로 가져와 #lmb 뒤에 붙임 */
   (function mkFoot(n){if(document.querySelector('.lm13'))return;var src='';[].some.call(document.scripts,function(sc){var t=sc.textContent,k=t.indexOf("el.className='lm13'");if(k<0)return false;var st=t.lastIndexOf('function(){(function(){',k),en=t.indexOf('},function(){(function(){',k);if(en<0)en=t.indexOf('}];',k);if(st<0||en<0)return false;src=t.slice(st,en+1);return true});
-   if(!src||!document.querySelector('#lm-ftr .lm-footer')){if(n<40)setTimeout(function(){mkFoot(n+1)},250);return}
+   if(!src||!document.querySelector('#lm-ftr .lm-footer')){if(n<40)setTimeout(function(){mkFoot(n+1)},250);else{var h=document.getElementById('lm-hideoldftr');if(h)h.remove();var e=document.getElementById('lm-early');if(e)e.textContent=e.textContent.replace('#lm-ftr,','')}return}
    src=src.replace("pw=document.getElementById('s202609232a6f868ad548c')","pw=document.getElementById('lmb')");
-   try{(new Function('return ('+src+')'))()()}catch(e){return}
+   try{(new Function('return ('+src+')'))()()}catch(e){var h=document.getElementById('lm-hideoldftr');if(h)h.remove();return}
    var f=document.querySelector('.lm13');if(!f)return;var nw=b.querySelector('.news');if(nw)nw.remove();var fd=document.createElement('div');fd.className='lm13-fade';f.insertBefore(fd,f.children[1]||null);var l=f.querySelector('.lm13-l');if(l)l.remove();f.classList.add('lm13-nc');})(0);
 }
 start();
