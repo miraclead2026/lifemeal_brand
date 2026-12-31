@@ -69,7 +69,8 @@ html.lmb-on #lm-sv,html.lmb-on ${LIST_SEC}{display:none!important}
 #lmb .news{margin:0 40px 80px;border-radius:28px;overflow:hidden;background:#1F3A2C url("${FOREST}") center/cover;color:#fff}
 #lmb .news div{padding:64px 56px;display:flex;align-items:center;justify-content:space-between;gap:24px;background:linear-gradient(90deg,rgba(15,35,25,.75),rgba(15,35,25,.25))}
 html.lm13-on body #lmb + .lm13.lm13{margin-top:0!important;box-shadow:none!important;background:linear-gradient(#EEF2EA 0,#EEF2EA 6px,rgb(20,28,14) 6px)!important}
-html.lm13-on body #lmb{margin-bottom:-1px}
+html.lm13-on body #lmb{position:relative}
+html.lm13-on body #lmb::after{content:'';position:absolute;left:0;right:0;bottom:-6px;height:12px;background:#EEF2EA;z-index:3;pointer-events:none}
 html body .lm13.lm13-nc{height:auto!important;max-height:none!important}
 html body .lm13.lm13-nc .lm13-in{padding:clamp(170px,20vh,220px) 0 26px!important}
 html body .lm13.lm13-nc .lm13-mid{justify-content:flex-start!important;padding-top:56px!important}
