@@ -68,6 +68,8 @@ html.lmb-on #lm-sv,html.lmb-on ${LIST_SEC}{display:none!important}
 #lmb .c .tags span{display:inline-block;font-size:13px;font-weight:600;padding:5px 10px;border:1px solid #D5DDD3;border-radius:8px;margin:0 6px 0 0;background:#fff}
 #lmb .news{margin:0 40px 80px;border-radius:28px;overflow:hidden;background:#1F3A2C url("${FOREST}") center/cover;color:#fff}
 #lmb .news div{padding:64px 56px;display:flex;align-items:center;justify-content:space-between;gap:24px;background:linear-gradient(90deg,rgba(15,35,25,.75),rgba(15,35,25,.25))}
+html.lm13-on body .lm13 .lm13-fade{position:absolute;left:0;right:0;top:0;height:220px;z-index:1;pointer-events:none;background:linear-gradient(#EEF2EA 0%,rgba(238,242,234,.78) 22%,rgba(238,242,234,.35) 55%,rgba(238,242,234,0) 100%)}
+@media (max-width:767px){html.lm13-on body .lm13 .lm13-fade{height:140px}}
 #lmb .news h3{font-size:30px;font-weight:800;line-height:1.35;margin:0}
 #lmb .news a{flex:0 0 auto;background:#FEE500;color:#191600;font-weight:800;font-size:18px;padding:16px 26px;border-radius:99px;text-decoration:none}
 
@@ -274,6 +276,12 @@ function start(){
     items=all;render();
   });
   items=live;render();syncNav();
+  /* 12/31 메인 숲 푸터를 /shop에도: 메인 Header Code의 푸터 만드는 코드를 그대로 가져와 #lmb 뒤에 붙임 */
+  (function mkFoot(n){if(document.querySelector('.lm13'))return;var src='';[].some.call(document.scripts,function(sc){var t=sc.textContent,k=t.indexOf("el.className='lm13'");if(k<0)return false;var st=t.lastIndexOf('function(){(function(){',k),en=t.indexOf('},function(){(function(){',k);if(en<0)en=t.indexOf('}];',k);if(st<0||en<0)return false;src=t.slice(st,en+1);return true});
+   if(!src||!document.querySelector('#lm-ftr .lm-footer')){if(n<40)setTimeout(function(){mkFoot(n+1)},250);return}
+   src=src.replace("pw=document.getElementById('s202609232a6f868ad548c')","pw=document.getElementById('lmb')");
+   try{(new Function('return ('+src+')'))()()}catch(e){return}
+   var f=document.querySelector('.lm13');if(!f)return;var nw=b.querySelector('.news');if(nw)nw.remove();var fd=document.createElement('div');fd.className='lm13-fade';f.insertBefore(fd,f.children[1]||null)})(0);
 }
 start();
 })();
