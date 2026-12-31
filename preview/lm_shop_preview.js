@@ -187,7 +187,7 @@ function start(){
   document.querySelectorAll(LIST_SEC+' .shop-item').forEach(function(el){var it=parse(el,'');if(!it)return;it.cat=IDXMAP[it.idx]||'';live.push(it);order.push(it.idx);var r=el.querySelector('.lm-crate');if(r){var em=r.querySelector('em'),m=r.textContent.match(/구매평\s*([\d,]+)/);if(em&&m)rate[it.idx]=[em.textContent.trim(),m[1]]}});
   var vid=mob?VID720:VID1080;
   var b=document.createElement('div');b.id='lmb';
-  b.innerHTML='<section class="hf"><div class="stage"><video class="vd" muted playsinline autoplay loop preload="auto" src="'+vid+'"></video><canvas class="veil" aria-hidden="true"></canvas></div><div class="btm"></div>'+
+  b.innerHTML='<section class="hf"><div class="stage"><video class="vd" muted playsinline autoplay loop preload="none" data-src="'+vid+'"></video><canvas class="veil" aria-hidden="true"></canvas></div><div class="btm"></div>'+
    '<div class="lg" role="img" aria-label="lifemeal"><svg class="ov" viewBox="0 0 768 164" preserveAspectRatio="none" aria-hidden="true"><path class="lt" fill-rule="evenodd" fill="#fff" d="'+DARK+'"/><path fill="#8DC63F" d="'+LEAF+'"/></svg></div>'+
    '<p class="sub">자연의 재료를 한 잔에 — 라이프밀 전체 상품</p><p class="hint">'+(mob?'로고를 누르면 영상이 보여요':'로고에 마우스를 올리면 영상이 보여요')+'</p><button type="button" class="pp" aria-label="영상 일시정지"></button></section>'+
    '<section class="cbn" role="img"></section>'+
@@ -195,7 +195,7 @@ function start(){
    '<div class="news"><div><h3>새 상품과 할인 소식을<br>카카오톡으로 먼저 받아 보세요</h3><a href="https://pf.kakao.com/_DLVYn/friend" target="_blank" rel="noopener">카카오톡 채널 추가</a></div></div>';
   anchor.parentNode.insertBefore(b,anchor);
   var off=topH()-(b.getBoundingClientRect().top+scrollY);if(off>0){var hf=b.querySelector('.hf');hf.style.paddingTop=(off+(mob?60:56))+'px';b.querySelector('.cbn').style.marginTop=off+'px'}
-  var upz=false,hfE=b.querySelector('.hf'),lgE=hfE.querySelector('.lg'),fv=hfE.querySelector('.vd'),veil=hfE.querySelector('.veil');fv.play().catch(function(){});
+  var upz=false,hfE=b.querySelector('.hf'),lgE=hfE.querySelector('.lg'),fv=hfE.querySelector('.vd'),veil=hfE.querySelector('.veil');function vOn(){if(!fv.getAttribute('src')){fv.preload='auto';fv.src=fv.dataset.src}fv.play().catch(function(){})}if(!/[?&]cat=(25|26|37|38|39)(&|$)/.test(location.search))vOn();
   if(mob){lgE.addEventListener('click',function(){hfE.classList.toggle('rv')});veil.addEventListener('click',function(){hfE.classList.remove('rv')})}
   else{lgE.addEventListener('mouseenter',function(){hfE.classList.add('rv')});lgE.addEventListener('mouseleave',function(){hfE.classList.remove('rv')})}
   /* 영상 1개 + 로고 모양으로 뚫린 흐린 막(veil) → 글자 안과 밖이 항상 같은 장면 */
@@ -257,7 +257,7 @@ function start(){
   var NAVK={'/shop':'all','/25':'25','/26':'26','/37':'37','/39':'39','/38':'38','/38?idx=13':'38'};
   function navKey(a){var h=(a.getAttribute('href')||'').replace(/^https?:\/\/[^\/]+/,'').replace(/\/(\?|$)/,'$1');return Object.prototype.hasOwnProperty.call(NAVK,h)?NAVK[h]:null}
   var CB={'25':['d92e0bc514722.jpg','1일 1생식부터 라이프밀 데일리·발효건강식까지, 매일 챙기는 한 끼를 모았습니다.'],'26':['dddbd8374fe79.jpg','프로틴 골드와 네 가지 맛 쉐이크를 만나보세요. 1박스부터 실속 구성까지 준비했습니다.'],'37':['bba879ff6274f.jpg','프로틴바 · 그래놀라 · 동결건조 과일칩 · 프룻 젤리를 모았습니다.'],'38':['3ca6dbecd9acb.jpg','동결건조 채소를 물에 타서 마시는 샐러드 한 잔.'],'39':['6e315eea576a1.jpg','마음을 담아 전하는 건강 선물. 데일리 루틴부터 프리미엄 구성까지 만나보세요.']};
-  function syncHero(){var cv=cur!='all';b.classList.toggle('cv',cv);if(cv){var c=CB[cur]||['',''],nm=catName(cur).replace(' · 체험팩','');var bn=b.querySelector('.cbn');bn.style.backgroundImage=c[0]?'url(https://cdn.imweb.me/upload/S20260708af14a49893215/'+c[0]+')':'none';bn.setAttribute('aria-label',nm);b.querySelector('.ch .cn').textContent=nm;b.querySelector('.ch h3').textContent=nm;b.querySelector('.ch .ds').textContent=c[1];if(!fv.paused)fv.pause()}else if(fv.paused&&!upz){fv.play().catch(function(){})}setTimeout(function(){try{setPP()}catch(e){}},50)}
+  function syncHero(){var cv=cur!='all';b.classList.toggle('cv',cv);if(cv){var c=CB[cur]||['',''],nm=catName(cur).replace(' · 체험팩','');var bn=b.querySelector('.cbn');bn.style.backgroundImage=c[0]?'url(https://cdn.imweb.me/upload/S20260708af14a49893215/'+c[0]+')':'none';bn.setAttribute('aria-label',nm);b.querySelector('.ch .cn').textContent=nm;b.querySelector('.ch h3').textContent=nm;b.querySelector('.ch .ds').textContent=c[1];if(!fv.paused)fv.pause()}else if(fv.paused&&!upz){vOn()}setTimeout(function(){try{setPP()}catch(e){}},50)}
   b.querySelector('.ch .bcr button').addEventListener('click',function(){setCat('all','nav')});
   function syncNav(){var se=b.querySelector('.hf .sub');if(se)se.textContent=SUB[cur]||SUB.all;syncHero();
     document.querySelectorAll('a[href]').forEach(function(a){if(b.contains(a))return;var k=navKey(a);if(k===null)return;var li=a.parentElement;if(li&&li.classList.contains('lh-item'))li.classList.toggle('on',k==cur);if(li&&/depth-01/.test(li.className)){a.classList.toggle('active',k==cur);a.classList.toggle('active-real',k==cur)}});
