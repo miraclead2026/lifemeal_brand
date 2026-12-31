@@ -68,7 +68,8 @@ html.lmb-on #lm-sv,html.lmb-on ${LIST_SEC}{display:none!important}
 #lmb .c .tags span{display:inline-block;font-size:13px;font-weight:600;padding:5px 10px;border:1px solid #D5DDD3;border-radius:8px;margin:0 6px 0 0;background:#fff}
 #lmb .news{margin:0 40px 80px;border-radius:28px;overflow:hidden;background:#1F3A2C url("${FOREST}") center/cover;color:#fff}
 #lmb .news div{padding:64px 56px;display:flex;align-items:center;justify-content:space-between;gap:24px;background:linear-gradient(90deg,rgba(15,35,25,.75),rgba(15,35,25,.25))}
-html.lm13-on body #lmb + .lm13.lm13{margin-top:0!important}
+html.lm13-on body #lmb + .lm13.lm13{margin-top:0!important;box-shadow:none!important;background:linear-gradient(#EEF2EA 0,#EEF2EA 6px,rgb(20,28,14) 6px)!important}
+html.lm13-on body #lmb{margin-bottom:-1px}
 html.lm13-on body .lm13 .lm13-fade{position:absolute;left:0;right:0;top:0;height:220px;z-index:1;pointer-events:none;background:linear-gradient(#EEF2EA 0%,rgba(238,242,234,.78) 22%,rgba(238,242,234,.35) 55%,rgba(238,242,234,0) 100%)}
 @media (max-width:767px){html.lm13-on body .lm13 .lm13-fade{height:140px}}
 #lmb .news h3{font-size:30px;font-weight:800;line-height:1.35;margin:0}
