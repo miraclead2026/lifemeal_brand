@@ -70,6 +70,11 @@ html.lmb-on #lm-sv,html.lmb-on ${LIST_SEC}{display:none!important}
 #lmb .news div{padding:64px 56px;display:flex;align-items:center;justify-content:space-between;gap:24px;background:linear-gradient(90deg,rgba(15,35,25,.75),rgba(15,35,25,.25))}
 html.lm13-on body #lmb + .lm13.lm13{margin-top:0!important;box-shadow:none!important;background:linear-gradient(#EEF2EA 0,#EEF2EA 6px,rgb(20,28,14) 6px)!important}
 html.lm13-on body #lmb{margin-bottom:-1px}
+html body .lm13.lm13-nc{height:auto!important;max-height:none!important}
+html body .lm13.lm13-nc .lm13-in{padding:clamp(170px,20vh,220px) 0 26px!important}
+html body .lm13.lm13-nc .lm13-mid{justify-content:flex-start!important;padding-top:56px!important}
+html body .lm13.lm13-nc .lm13-r{width:100%;grid-template-columns:repeat(4,1fr)!important}
+@media (max-width:767px){html body .lm13.lm13-nc .lm13-in{padding:110px 0 120px!important}html body .lm13.lm13-nc .lm13-mid{padding-top:32px!important}html body .lm13.lm13-nc .lm13-r{grid-template-columns:1fr 1fr!important}}
 html.lm13-on body .lm13 .lm13-fade{position:absolute;left:0;right:0;top:0;height:220px;z-index:1;pointer-events:none;background:linear-gradient(#EEF2EA 0%,rgba(238,242,234,.78) 22%,rgba(238,242,234,.35) 55%,rgba(238,242,234,0) 100%)}
 @media (max-width:767px){html.lm13-on body .lm13 .lm13-fade{height:140px}}
 #lmb .news h3{font-size:30px;font-weight:800;line-height:1.35;margin:0}
@@ -283,7 +288,7 @@ function start(){
    if(!src||!document.querySelector('#lm-ftr .lm-footer')){if(n<40)setTimeout(function(){mkFoot(n+1)},250);return}
    src=src.replace("pw=document.getElementById('s202609232a6f868ad548c')","pw=document.getElementById('lmb')");
    try{(new Function('return ('+src+')'))()()}catch(e){return}
-   var f=document.querySelector('.lm13');if(!f)return;var nw=b.querySelector('.news');if(nw)nw.remove();var fd=document.createElement('div');fd.className='lm13-fade';f.insertBefore(fd,f.children[1]||null);var l=f.querySelector('.lm13-l');if(l&&!l.classList.contains('lm13-card')){l.classList.add('lm13-card');var bt=l.querySelector('.lm13-btn');if(bt)bt.innerHTML='데일리 14포 보러가기 <i>→</i>';var it=items.filter(function(x){return x.idx=='12'})[0];if(it&&it.price){var pr=document.createElement('div');pr.className='lm13-pr';var pp=it.pct||(it.org>it.price?Math.floor((1-it.price/it.org)*100):0);pr.innerHTML='<span class="tag">처음이라면</span>'+(pp?'<span class="pc">'+pp+'%</span>':'')+'<span class="nw">'+it.price.toLocaleString('ko-KR')+'원</span>';var stE=l.querySelector('.lm13-st');if(stE)stE.after(pr)}var im=document.createElement('img');im.className='lm13-pic';im.alt='';im.src='https://cdn.jsdelivr.net/gh/miraclead2026/lifemeal_brand@main/lifemeal_best_images/best_daily14.webp';l.appendChild(im)}})(0);
+   var f=document.querySelector('.lm13');if(!f)return;var nw=b.querySelector('.news');if(nw)nw.remove();var fd=document.createElement('div');fd.className='lm13-fade';f.insertBefore(fd,f.children[1]||null);var l=f.querySelector('.lm13-l');if(l)l.remove();f.classList.add('lm13-nc');})(0);
 }
 start();
 })();
